@@ -1153,23 +1153,36 @@
                     localStorage.setItem('the_edu_consultant_leads', JSON.stringify(existing.slice(-25)));
                 } catch (e) {}
 
-                try {
-                    await fetch('api/lead-handler.php', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                } catch (e) {}
+                const phpReq = fetch('api/lead-handler.php', {
+                    method: 'POST',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
 
                 try {
-                    fetch(GOOGLE_SHEETS_WEBHOOK, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(payload)
-                    }).catch(() => {});
+                    if (navigator.sendBeacon) {
+                        const blob = new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=utf-8' });
+                        navigator.sendBeacon(GOOGLE_SHEETS_WEBHOOK, blob);
+                    } else {
+                        fetch(GOOGLE_SHEETS_WEBHOOK, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            keepalive: true,
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(payload)
+                        }).catch(() => {});
+                    }
                 } catch (e) {}
+
+                // Wait up to 700ms so PHP dispatch settles before WhatsApp redirect
+                await Promise.race([
+                    phpReq,
+                    new Promise(resolve => setTimeout(resolve, 700))
+                ]);
             }
+
+            const successSubtitle = document.getElementById('successSubtitle');
 
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
@@ -1213,6 +1226,7 @@
                     </div>
                 `).join('');
 
+                let waUrl = '';
                 if (data.whatsappOptIn) {
                     const waText = [
                         'Hello The Edu Consultant® Team,',
@@ -1226,10 +1240,17 @@
                         `Preferred Slot: ${data.date} at ${data.time}`
                     ].filter(Boolean).join('\n');
 
-                    waConfirmLink.href = `https://wa.me/918050854449?text=${encodeURIComponent(waText)}`;
+                    waUrl = `https://wa.me/918050854449?text=${encodeURIComponent(waText)}`;
+                    waConfirmLink.href = waUrl;
                     waConfirmLink.style.display = 'inline-flex';
+                    if (successSubtitle) {
+                        successSubtitle.textContent = 'Your enquiry is saved! Redirecting you directly to WhatsApp to send your confirmation...';
+                    }
                 } else {
                     waConfirmLink.style.display = 'none';
+                    if (successSubtitle) {
+                        successSubtitle.textContent = 'Thank you for sharing your requirements with The Edu Consultant®. Our admissions team has received your enquiry and will connect with you shortly.';
+                    }
                 }
 
                 form.style.display = 'none';
@@ -1239,6 +1260,12 @@
 
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<span>Submit Enquiry</span><span aria-hidden="true">→</span>';
+
+                if (waUrl) {
+                    setTimeout(() => {
+                        window.location.href = waUrl;
+                    }, 350);
+                }
             });
 
             submitAnotherBtn.addEventListener('click', () => {
