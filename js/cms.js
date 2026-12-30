@@ -1303,24 +1303,24 @@ Start internship networking during your second semester. Utilize university care
             // Check if already injected
             if (document.querySelector('.mobile-bottom-dock')) return;
 
-            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const currentPage = (window.location.pathname.split('/').pop() || '').replace(/\.html$/i, '');
             // Do not render on auth pages
-            if (currentPage === 'login.html' || currentPage === 'signup.html') return;
+            if (currentPage === 'login' || currentPage === 'signup') return;
 
             const dock = document.createElement('nav');
             dock.className = 'mobile-bottom-dock';
             dock.setAttribute('aria-label', 'Mobile Navigation Bar');
 
-            const isHome = currentPage === '' || currentPage === 'index.html';
-            const isAbout = currentPage === 'about-us-details.html';
-            const isContact = currentPage === 'contact-us.html';
+            const isHome = currentPage === '' || currentPage === 'index';
+            const isAbout = currentPage === 'about-us' || currentPage === 'about-us-details';
+            const isContact = currentPage === 'contact-us' || currentPage === 'enquiry-form';
 
             dock.innerHTML = `
-                <a href="index.html" class="dock-item ${isHome ? 'active' : ''}">
+                <a href="/" class="dock-item ${isHome ? 'active' : ''}">
                     <i class="fa-solid fa-house"></i>
                     <span>Home</span>
                 </a>
-                <a href="index.html#pricingSection" class="dock-item">
+                <a href="/#pricingSection" class="dock-item">
                     <i class="fa-solid fa-tags"></i>
                     <span>Pricing</span>
                 </a>
@@ -1330,11 +1330,11 @@ Start internship networking during your second semester. Utilize university care
                     </div>
                     <span style="font-weight: 800; color: #15803d;">WhatsApp</span>
                 </a>
-                <a href="about-us-details.html" class="dock-item ${isAbout ? 'active' : ''}">
+                <a href="/about-us" class="dock-item ${isAbout ? 'active' : ''}">
                     <i class="fa-solid fa-circle-info"></i>
                     <span>About Us</span>
                 </a>
-                <a href="enquiry-form.html" class="dock-item ${isContact ? 'active' : ''}">
+                <a href="/enquiry-form" class="dock-item ${isContact ? 'active' : ''}">
                     <i class="fa-solid fa-envelope"></i>
                     <span>Contact</span>
                 </a>

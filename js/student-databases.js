@@ -30,7 +30,7 @@
         </svg>
     `;
 
-    const HELLOBOTZ_FORM_URL = 'https://theeduconsultant.in/enquiry-form.html';
+    const HELLOBOTZ_FORM_URL = 'https://theeduconsultant.in/enquiry-form';
 
     // Exact 19+ Student Data Fields Specified
     const DATABASE_FIELDS = [
@@ -401,7 +401,7 @@
 
     // Render Product Card matching student-database.com structure + Claymorphism
     function renderDatabaseCard(item) {
-        const detailUrl = `database-details.html?id=${encodeURIComponent(item.id)}`;
+        const detailUrl = `/database-details?id=${encodeURIComponent(item.id)}`;
         return `
             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
                 <a href="${detailUrl}" class="edu-db-card" data-db-id="${escapeHTML(item.id)}" data-transition-link="true">

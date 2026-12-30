@@ -40,7 +40,24 @@ AddDefaultCharset UTF-8
     # Block direct exposure of legacy admin/dashboard, agent tooling & config files
     RewriteRule ^(\.git|\.agents|\.env|admin|admin-dashboard(\.html)?|student-dashboard(\.html)?|vercel\.json|composer\.|package\.|.*\.sql|.*\.log|.*\.bak|.*\.jsonl) - [F,L,NC]
 
-    # Clean URLs: Allow accessing pages without .html extension (e.g., /about-us-details -> about-us-details.html)
+    # Clean Canonical Redirects (External requests using .html -> Clean Extensionless URLs)
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+about-us-details(\.html)?[\s?] [NC]
+    RewriteRule ^about-us-details(\.html)?$ /about-us [R=301,L]
+
+    RewriteCond %{THE_REQUEST} \s/+([^.\s?]+)\.html[\s?] [NC]
+    RewriteRule ^([^.]+)\.html$ /$1 [R=301,L]
+
+    # Remove trailing slash on non-directory URLs for clean canonical consistency
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # Friendly Route Alias: /about-us -> about-us-details.html
+    RewriteRule ^about-us/?$ about-us-details.html [NC,L]
+
+    # Clean Extensionless URLs (e.g. /enquiry-form -> enquiry-form.html)
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}\.html -f
     RewriteRule ^([^\.]+)$ $1.html [NC,L]

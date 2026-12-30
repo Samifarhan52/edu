@@ -5,10 +5,10 @@ User-agent: *
 Allow: /
 Disallow: /.agents/
 Disallow: /admin/
-Disallow: /admin-dashboard.html
-Disallow: /student-dashboard.html
-Disallow: /login.html
-Disallow: /signup.html
+Disallow: /admin-dashboard
+Disallow: /student-dashboard
+Disallow: /login
+Disallow: /signup
 Disallow: /api/
 Disallow: /*.jsonl$
 Disallow: /*.sql$

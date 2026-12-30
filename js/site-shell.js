@@ -29,20 +29,20 @@
         renderMobileBottomDock: function () {
             if (document.querySelector('.mobile-bottom-dock')) return;
 
-            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-            const isHome = currentPage === '' || currentPage === 'index.html';
-            const isAbout = currentPage === 'about-us-details.html';
-            const isContact = currentPage === 'contact-us.html' || currentPage === 'enquiry-form.html';
+            const cleanPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+            const isHome = cleanPath === '/';
+            const isAbout = cleanPath === '/about-us' || cleanPath === '/about-us-details';
+            const isContact = cleanPath === '/contact-us' || cleanPath === '/enquiry-form';
 
             const dock = document.createElement('nav');
             dock.className = 'mobile-bottom-dock';
             dock.setAttribute('aria-label', 'Mobile Navigation Bar');
             dock.innerHTML = `
-                <a href="index.html" class="dock-item ${isHome ? 'active' : ''}">
+                <a href="/" class="dock-item ${isHome ? 'active' : ''}">
                     <i class="fa-solid fa-house"></i>
                     <span>Home</span>
                 </a>
-                <a href="index.html#pricingSection" class="dock-item">
+                <a href="/#pricingSection" class="dock-item">
                     <i class="fa-solid fa-tags"></i>
                     <span>Pricing</span>
                 </a>
@@ -52,11 +52,11 @@
                     </div>
                     <span style="font-weight:800;color:#15803d;">WhatsApp</span>
                 </a>
-                <a href="about-us-details.html" class="dock-item ${isAbout ? 'active' : ''}">
+                <a href="/about-us" class="dock-item ${isAbout ? 'active' : ''}">
                     <i class="fa-solid fa-circle-info"></i>
                     <span>About Us</span>
                 </a>
-                <a href="enquiry-form.html" class="dock-item ${isContact ? 'active' : ''}">
+                <a href="/enquiry-form" class="dock-item ${isContact ? 'active' : ''}">
                     <i class="fa-solid fa-envelope"></i>
                     <span>Contact</span>
                 </a>

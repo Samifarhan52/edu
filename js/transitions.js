@@ -14,8 +14,8 @@
     let entrySafetyTimer = null;
 
     function getDestinationLabel(url) {
-        const path = (url.pathname || '').split('/').pop().toLowerCase();
-        if (!path || path === 'index.html') return url.hash === '#pricingSection' ? 'Enterprise Pricing' : 'Home';
+        const path = (url.pathname || '').split('/').pop().replace(/\.html$/i, '').toLowerCase();
+        if (!path || path === 'index') return url.hash === '#pricingSection' ? 'Enterprise Pricing' : 'Home';
         if (path.includes('about-us')) return 'About Us';
         if (path.includes('enquiry-form')) return 'Enquiry Form';
         if (path.includes('contact-us')) return 'Contact Us';
@@ -27,7 +27,7 @@
     }
 
     function normalizePath(pathname) {
-        return (pathname || '/').replace(/\/index\.html$/i, '/') || '/';
+        return (pathname || '/').replace(/\/index\.html$/i, '/').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
     }
 
     /* =========================================================================
