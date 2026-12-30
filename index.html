@@ -6,11 +6,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
-    <!-- Performance Preconnect Hints -->
+    <!-- Performance Preconnect & Critical Image Preload -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preload" as="image" href="images/hero-students.webp" fetchpriority="high">
 
     <title>The Edu Consultant® — Student Admission Leads &amp; Targeted Education Data | Since 2012</title>
     <link rel="canonical" href="https://theeduconsultant.in/"/>
@@ -34,9 +35,9 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous"/>
-    <link rel="stylesheet" href="css/edconsultants.css?v=7.7"/>
-    <link rel="stylesheet" href="css/claymorphism.css?v=7.9"/>
-    <script>try{var h=document.documentElement;if(sessionStorage.getItem('edu_tx_nav')){h.classList.add('edu-tx-arriving');}else if(!sessionStorage.getItem('edu_entry_played')||location.search.indexOf('intro=1')!==-1){h.classList.add('edu-entry-active');}setTimeout(function(){h.classList.remove('edu-entry-active','edu-tx-arriving');},2200);}catch(e){}</script>
+    <link rel="stylesheet" href="css/edconsultants.css?v=8.1"/>
+    <link rel="stylesheet" href="css/claymorphism.css?v=8.1"/>
+    <script>try{var h=document.documentElement;if(sessionStorage.getItem('edu_tx_nav')){h.classList.add('edu-tx-arriving');}else if(!sessionStorage.getItem('edu_entry_played')||location.search.indexOf('intro=1')!==-1){h.classList.add('edu-entry-active');}setTimeout(function(){h.classList.remove('edu-entry-active','edu-tx-arriving');},1200);}catch(e){}</script>
 </head>
 
 <body class="direction-ltr clay-theme">
@@ -123,20 +124,12 @@
                         </span>
                     </h1>
 
-                    <p class="fs-16 mb-3" id="eduHeroServiceDesc" style="color: #4b476b; line-height: 1.65; min-height: 52px;">
+                    <p class="edu-hero-desc mb-3 mb-lg-4" id="eduHeroServiceDesc">
                         Verified student &amp; parent leads for Schools &amp; PU Colleges across India (28 States &amp; 8 Union Territories) &amp; Abroad — with buying in EMI available.
                     </p>
 
-                    <!-- Service Focus Selector Pills -->
-                    <div class="d-flex flex-wrap gap-2 mb-4" id="eduServicePills">
-                        <button type="button" class="edu-service-tab active" data-slide="0"><i class="fa-solid fa-school me-1"></i> Schools</button>
-                        <button type="button" class="edu-service-tab" data-slide="1"><i class="fa-solid fa-building-columns me-1"></i> Universities</button>
-                        <button type="button" class="edu-service-tab" data-slide="2"><i class="fa-solid fa-chalkboard-user me-1"></i> Coaching Centres</button>
-                        <button type="button" class="edu-service-tab" data-slide="3"><i class="fa-solid fa-user-tie me-1"></i> Consultants</button>
-                    </div>
-
-                    <!-- Requested Simple Hero Buttons: Download Partner Brochure + Submit Enquiry -->
-                    <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+                    <!-- Clean Hero CTAs: Download Partner Brochure + Submit Enquiry -->
+                    <div class="d-flex flex-wrap gap-2 gap-sm-3 align-items-center mb-3">
                         <button type="button" id="downloadPartnerBrochureBtn" onclick="window.downloadPartnerBrochureAndRedirect()" class="btn-clay btn-clay-shift px-4 py-3 fs-15">
                             <i class="fa-solid fa-file-pdf text-warning fs-5"></i>
                             <span>Download Partner Brochure</span>
@@ -147,29 +140,29 @@
                         </a>
                     </div>
 
-                    <div class="d-flex flex-wrap align-items-center gap-3 fs-12" style="color:#5b5877;">
+                    <div class="edu-hero-meta-pills">
                         <span class="clay-pill clay-pill-emi py-1 px-3 fs-11"><i class="fa-solid fa-credit-card"></i> Buying in EMI Also Available</span>
-                        <span class="fw-bold text-primary"><i class="fa-solid fa-earth-asia me-1"></i> PAN India (28 States &amp; 8 UTs) + Abroad Data</span>
+                        <span class="clay-pill py-1 px-3 fs-11" style="color:#4c1d95;"><i class="fa-solid fa-earth-asia text-primary"></i> PAN India (28 States &amp; 8 UTs) + Abroad</span>
                     </div>
                 </div>
 
-                <!-- Right Column: Clean Claymorphic Photo Frame (No Floating Overlapping Clutter) -->
+                <!-- Right Column: Clean Claymorphic Photo Frame (Zero Floating Clutter) -->
                 <div class="col-lg-6">
-                    <div class="edu-hero-photo-card clay-page-stagger" style="animation-delay: 0.15s;">
+                    <div class="edu-hero-photo-card clay-page-stagger" style="animation-delay: 0.08s;">
                         <div class="edu-hero-photo-frame" id="eduHeroPhotoFrame">
-                            <img src="images/hero-students.webp" alt="Schools &amp; PU College Admission Leads" id="eduHeroServiceImg" fetchpriority="high" onerror="this.onerror=null; this.src='images/hero-students.jpg';">
+                            <img src="images/hero-students.webp" alt="Schools &amp; PU College Admission Leads" id="eduHeroServiceImg" fetchpriority="high" decoding="async" onerror="this.onerror=null; this.src='images/hero-students.jpg';">
                         </div>
-                        <div class="d-flex align-items-center justify-content-between gap-3 pt-3 px-2">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 text-white shadow-sm" id="eduHeroCaptionIcon" style="width: 42px; height: 42px; background: linear-gradient(135deg, #5b21b6, #7c3aed);">
-                                    <i class="fa-solid fa-school"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-800 text-dark fs-14" id="eduHeroCaptionTitle">Schools &amp; PU Colleges</div>
-                                    <div class="text-muted fs-12 fw-semibold" id="eduHeroCaptionSub">CBSE • ICSE • IGCSE • IB • State Boards</div>
-                                </div>
+                        <div class="edu-hero-caption-bar pt-3 px-1">
+                            <div class="edu-hero-caption-icon" id="eduHeroCaptionIcon" style="background: linear-gradient(135deg, #5b21b6, #7c3aed);">
+                                <i class="fa-solid fa-school"></i>
                             </div>
-                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2 fw-bold fs-11">2018 – Till Date</span>
+                            <div class="edu-hero-caption-copy">
+                                <div class="edu-hero-caption-top">
+                                    <div class="fw-800 text-dark edu-hero-caption-title" id="eduHeroCaptionTitle">Schools &amp; PU Colleges</div>
+                                    <span class="badge bg-success-subtle text-success rounded-pill px-2 px-sm-3 py-1 fw-bold fs-11 edu-hero-years-pill">2018 – Till Date</span>
+                                </div>
+                                <div class="text-muted fw-semibold edu-hero-caption-sub" id="eduHeroCaptionSub">CBSE • ICSE • IGCSE • IB • State Boards</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -737,13 +730,12 @@
         </svg>
     </a>
 
-    <!-- Scripts (Deferred for non-blocking render; unused heavy Firebase/Auth/Leads stripped on Home) -->
+    <!-- Scripts (Deferred for instant first paint; SheetJS lazy-loads on Sample click) -->
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" integrity="sha384-gx12pQMMYnabkTgbCHqqrT65RwDnXI/f/dU2H9JUmT0KUeiMF5bf+yroQBmX0Nuk" crossorigin="anonymous"></script>
     <script defer src="js/cms.js?v=8.0"></script>
     <script defer src="js/elevatex.js?v=7.7"></script>
-    <script defer src="js/student-databases.js?v=7.7"></script>
-    <script defer src="js/transitions.js?v=7.8"></script>
+    <script defer src="js/student-databases.js?v=8.1"></script>
+    <script defer src="js/transitions.js?v=8.1"></script>
 
     <script>
         // Partner Brochure Download (The Edu Consultant Proposal) + Redirect to Form Landing Page
@@ -896,16 +888,27 @@
             const titleEl = document.getElementById('eduHeroCaptionTitle');
             const subEl = document.getElementById('eduHeroCaptionSub');
             const iconBoxEl = document.getElementById('eduHeroCaptionIcon');
-            const pillBtns = document.querySelectorAll('#eduServicePills .edu-service-tab');
 
             if (typedEl && imgEl) {
                 let currentIdx = 0;
-                let autoTimer = null;
+
+                // Silently warm remaining slide WebP images after idle so hero flips never stall
+                const warmSlides = () => {
+                    serviceSlides.slice(1).forEach((s) => {
+                        const preloadImg = new Image();
+                        preloadImg.decoding = 'async';
+                        preloadImg.src = s.img;
+                    });
+                };
+                if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(warmSlides, { timeout: 1500 });
+                } else {
+                    setTimeout(warmSlides, 700);
+                }
 
                 function showSlide(idx) {
                     currentIdx = idx;
                     const s = serviceSlides[idx];
-                    pillBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
 
                     typedEl.classList.add('is-fading');
                     if (frameEl) frameEl.classList.add('is-switching');
@@ -924,24 +927,12 @@
 
                         typedEl.classList.remove('is-fading');
                         if (frameEl) frameEl.classList.remove('is-switching');
-                    }, 220);
+                    }, 180);
                 }
 
-                function scheduleNext() {
-                    clearInterval(autoTimer);
-                    autoTimer = setInterval(() => {
-                        showSlide((currentIdx + 1) % serviceSlides.length);
-                    }, 3400);
-                }
-
-                pillBtns.forEach((btn, idx) => {
-                    btn.addEventListener('click', () => {
-                        showSlide(idx);
-                        scheduleNext();
-                    });
-                });
-
-                scheduleNext();
+                setInterval(() => {
+                    showSlide((currentIdx + 1) % serviceSlides.length);
+                }, 3600);
             }
         });
     </script>

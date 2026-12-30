@@ -38,7 +38,7 @@ body.clay-theme {
 #faqSection,
 .footer-section {
     content-visibility: auto;
-    contain-intrinsic-size: 560px;
+    contain-intrinsic-size: auto 520px;
 }
 
 /* ==========================================================================
@@ -106,7 +106,7 @@ html.edu-tx-arriving::after {
     right: 0;
     height: 50.5vh;
     background: linear-gradient(155deg, #ffffff 0%, #f7f4ff 55%, #f0eaff 100%);
-    transition: transform 0.66s cubic-bezier(0.77, 0, 0.175, 1);
+    transition: transform 0.36s cubic-bezier(0.77, 0, 0.175, 1);
     will-change: transform;
 }
 
@@ -268,9 +268,9 @@ html.edu-tx-arriving::after {
     pointer-events: none;
     opacity: 0;
     clip-path: circle(0% at var(--tx-x) var(--tx-y));
-    transition: clip-path 0.44s cubic-bezier(0.76, 0, 0.24, 1),
-                opacity 0.22s ease,
-                transform 0.46s cubic-bezier(0.76, 0, 0.24, 1);
+    transition: clip-path 0.22s cubic-bezier(0.76, 0, 0.24, 1),
+                opacity 0.14s ease,
+                transform 0.24s cubic-bezier(0.76, 0, 0.24, 1);
     will-change: clip-path, transform, opacity;
 }
 
@@ -293,15 +293,14 @@ html.edu-tx-arriving::after {
     pointer-events: none;
     clip-path: circle(158% at 50% 50%);
     transform: translateY(-100%);
-    transition: transform 0.46s cubic-bezier(0.76, 0, 0.24, 1),
-                opacity 0.34s ease 0.12s;
+    transition: transform 0.26s cubic-bezier(0.76, 0, 0.24, 1),
+                opacity 0.20s ease 0.06s;
 }
 
 .edu-tx-glow-a,
 .edu-tx-glow-b {
     position: absolute;
     border-radius: 50%;
-    filter: blur(70px);
     pointer-events: none;
 }
 .edu-tx-glow-a {
@@ -357,8 +356,7 @@ html.edu-tx-arriving::after {
     position: absolute;
     inset: 0;
     border-radius: 36px;
-    background: conic-gradient(from 0deg, #fde047, #ec4899, #8b5cf6, #38bdf8, #fde047);
-    animation: eduTxHaloGlow 2.4s linear infinite;
+    background: linear-gradient(135deg, #fde047, #ec4899, #8b5cf6, #38bdf8);
     opacity: 0.92;
 }
 
@@ -386,9 +384,8 @@ html.edu-tx-arriving::after {
     gap: 9px;
     padding: 7px 18px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(253, 224, 71, 0.35);
+    background: rgba(46, 2, 109, 0.88);
+    border: 1px solid rgba(253, 224, 71, 0.40);
     color: #ffffff;
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: 12px;
@@ -420,36 +417,19 @@ html.edu-tx-arriving::after {
    Claymorphic Header Overrides
    ========================================================================== */
 .clay-header {
-    background: rgba(255, 255, 255, 0.96) !important;
+    background: #ffffff !important;
     border-bottom: 1.5px solid rgba(124, 58, 237, 0.10);
-    box-shadow: 0 12px 32px -12px rgba(76, 29, 149, 0.10), inset 0 -3px 8px rgba(124, 58, 237, 0.04);
+    box-shadow: 0 10px 26px -12px rgba(76, 29, 149, 0.10), inset 0 -2px 6px rgba(124, 58, 237, 0.03);
     position: sticky;
     top: 0;
     z-index: 1030;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: box-shadow 0.22s ease;
 }
 
 .clay-header.edu-drawer-open,
 .clay-header:has(.offcanvas.show),
 .clay-header:has(.offcanvas.showing) {
     z-index: 1055 !important;
-}
-
-@supports (backdrop-filter: blur(8px)) {
-    .clay-header {
-        background: transparent !important;
-        transform: translateZ(0);
-    }
-    .clay-header::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        z-index: -1;
-        pointer-events: none;
-    }
 }
 
 .clay-header .nav-link {
@@ -1324,16 +1304,15 @@ html.edu-tx-arriving::after {
 
 /* Story Text Side (Balanced Editorial Card) */
 .edu-story-copy {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 246, 255, 0.88) 100%);
-    backdrop-filter: blur(12px);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 246, 255, 0.96) 100%);
     border: 1.5px solid rgba(91, 33, 182, 0.10);
     border-radius: 26px;
     padding: 28px 30px;
-    box-shadow: 0 20px 42px -14px rgba(30, 27, 75, 0.10),
+    box-shadow: 0 18px 38px -14px rgba(30, 27, 75, 0.10),
                 inset 0 6px 12px rgba(255, 255, 255, 0.96);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.35s ease,
-                border-color 0.3s ease;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.25s ease;
 }
 
 .edu-story-row:hover .edu-story-copy {
@@ -1686,15 +1665,79 @@ html.edu-tx-arriving::after {
     box-shadow: 0 10px 20px -6px rgba(109, 40, 217, 0.38);
 }
 
+/* Responsive Hero Copy, Trust Badges & Photo Card Caption */
+.edu-hero-desc {
+    color: #4b476b;
+    font-size: 16px;
+    line-height: 1.62;
+    min-height: 52px;
+}
+
+.edu-hero-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.edu-hero-caption-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.edu-hero-caption-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(76, 29, 149, 0.22);
+}
+
+.edu-hero-caption-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.edu-hero-caption-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.edu-hero-caption-title {
+    font-size: 14.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.edu-hero-caption-sub {
+    font-size: 12px;
+    line-height: 1.38;
+}
+
+.edu-hero-years-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 /* Clean Claymorphic Hero Visual Showcase Card (No Floating Overlapping Clutter) */
 .edu-hero-photo-card {
     background: linear-gradient(145deg, #ffffff 0%, #f5f0ff 100%);
     border-radius: 32px;
     padding: 14px;
     border: 2px solid rgba(255, 255, 255, 0.96);
-    box-shadow: 0 26px 56px -14px rgba(76, 29, 149, 0.20),
+    box-shadow: 0 24px 50px -14px rgba(76, 29, 149, 0.18),
                 inset 0 6px 14px rgba(255, 255, 255, 0.96);
-    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .edu-hero-photo-card:hover {
     transform: translateY(-6px);
@@ -1807,7 +1850,7 @@ html.edu-tx-arriving::after {
 
 @media (max-width: 991px) {
     .edu-hero-clay {
-        padding: 24px 0 36px;
+        padding: 18px 0 30px;
     }
     .edu-wa-official-float {
         display: none !important;
@@ -1947,19 +1990,20 @@ html.edu-tx-arriving::after {
         margin-bottom: 10px;
     }
     .edu-hero-heading {
-        font-size: 1.72rem;
-        margin-bottom: 10px;
+        font-size: 1.68rem;
+        margin-bottom: 8px;
     }
     .edu-hero-dynamic-line {
-        font-size: 1.06rem;
+        font-size: 1.05rem;
     }
-    .edu-service-tab {
-        padding: 6px 12px;
-        font-size: 11.5px;
+    .edu-hero-desc {
+        font-size: 14px;
+        line-height: 1.55;
+        min-height: 66px;
     }
     .edu-hero-clay .btn-clay {
-        padding: 10px 16px;
-        font-size: 13px;
+        padding: 11px 16px;
+        font-size: 13.5px;
         width: 100%;
         justify-content: center;
     }
@@ -1969,6 +2013,23 @@ html.edu-tx-arriving::after {
     }
     .edu-hero-photo-frame {
         border-radius: 16px;
+    }
+    .edu-hero-caption-bar {
+        align-items: flex-start;
+        gap: 10px;
+        padding-top: 12px !important;
+    }
+    .edu-hero-caption-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        margin-top: 1px;
+    }
+    .edu-hero-caption-title {
+        font-size: 13.5px;
+    }
+    .edu-hero-caption-sub {
+        font-size: 11.5px;
     }
 }
 

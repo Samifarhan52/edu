@@ -494,8 +494,25 @@
         return rows;
     }
 
-    // Download genuine Excel (.xlsx via SheetJS, or clean Excel .xls fallback)
-    function downloadSampleExcel(itemId) {
+    let sheetJsPromise = null;
+    function ensureSheetJS() {
+        if (typeof window.XLSX !== 'undefined') return Promise.resolve(true);
+        if (sheetJsPromise) return sheetJsPromise;
+        sheetJsPromise = new Promise((resolve) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js';
+            s.integrity = 'sha384-gx12pQMMYnabkTgbCHqqrT65RwDnXI/f/dU2H9JUmT0KUeiMF5bf+yroQBmX0Nuk';
+            s.crossOrigin = 'anonymous';
+            s.onload = () => resolve(typeof window.XLSX !== 'undefined');
+            s.onerror = () => resolve(false);
+            document.head.appendChild(s);
+            setTimeout(() => resolve(typeof window.XLSX !== 'undefined'), 2500);
+        });
+        return sheetJsPromise;
+    }
+
+    // Download genuine Excel (.xlsx via lazy-loaded SheetJS, or instant .xls fallback)
+    async function downloadSampleExcel(itemId) {
         const item = findDatabaseById(itemId);
         const rows = generateSampleRows(item, 15);
         const headers = DATABASE_FIELDS.map(f => f.label);
@@ -503,6 +520,7 @@
 
         const safeName = `TheEduConsultant_${slugify(item.id)}_Sample`;
 
+        await ensureSheetJS();
         if (typeof window.XLSX !== 'undefined') {
             const wb = window.XLSX.utils.book_new();
             const wsData = [headers, ...sheetRows];

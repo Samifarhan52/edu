@@ -76,19 +76,19 @@
         document.body.appendChild(overlay);
 
         // Hard fail-safe so site can never stay covered
-        entrySafetyTimer = setTimeout(removeEntryOverlay, 2400);
+        entrySafetyTimer = setTimeout(removeEntryOverlay, 1200);
 
         requestAnimationFrame(() => {
             overlay.classList.add('is-animating');
             document.documentElement.classList.remove('edu-entry-active');
         });
 
-        // Open silk doors cleanly after crest presentation
+        // Open silk doors quickly after crest presentation
         setTimeout(() => {
             overlay.classList.add('is-splitting');
             document.body.classList.add('edu-hero-entered');
-            setTimeout(removeEntryOverlay, 580);
-        }, 680);
+            setTimeout(removeEntryOverlay, 340);
+        }, 280);
     }
 
     /* =========================================================================
@@ -165,7 +165,7 @@
                 requestAnimationFrame(() => {
                     curtain.classList.remove('is-arriving-hold');
                     curtain.classList.add('is-leaving');
-                    txSafetyTimer = setTimeout(clearRedirectCurtain, 520);
+                    txSafetyTimer = setTimeout(clearRedirectCurtain, 280);
                 });
             });
         } else if (shouldPlayEntry) {
@@ -244,12 +244,12 @@
                 curtain.classList.add('is-entering');
             });
 
-            txSafetyTimer = setTimeout(clearRedirectCurtain, 2400);
+            txSafetyTimer = setTimeout(clearRedirectCurtain, 1400);
 
-            // Navigate after bloom settles cleanly
+            // Navigate immediately once bloom covers screen cleanly
             setTimeout(() => {
                 window.location.href = targetUrl.href;
-            }, 420);
+            }, 190);
         });
 
         // Subtle viewport reveal for sections
