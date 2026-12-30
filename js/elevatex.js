@@ -545,8 +545,8 @@
                     <!-- Tech Header Bar -->
                     <div class="elevatex-card-header">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="elevatex-logo-badge">
-                                <span>EX</span>
+                            <div class="elevatex-logo-badge" style="background:#000410 !important; padding:4px;">
+                                <img src="images/logo-elavatex-icon.png" alt="ElavateX" style="height: 24px; width: auto; display: block;">
                             </div>
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap">

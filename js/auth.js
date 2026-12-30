@@ -745,11 +745,11 @@
                 } catch (e) {}
             }
 
-            const safeName = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.name || 'New Scholar') : (formData.name || 'New Scholar');
+            const safeName = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.name || 'New Partner') : (formData.name || 'New Partner');
             const safeNickName = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.nickName || safeName.split(' ')[0]) : (formData.nickName || safeName.split(' ')[0]);
-            const safeUserType = (formData.userType === 'Parent / Guardian') ? 'Parent / Guardian' : 'Student';
+            const safeUserType = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.userType || 'School / College') : (formData.userType || 'School / College');
             const safePhone = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.phone || '') : (formData.phone || '');
-            const safeDest = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.destination || 'Global') : (formData.destination || 'Global');
+            const safeDest = window.EduSecurity ? window.EduSecurity.sanitizeText(formData.destination || 'All India CBSE / State') : (formData.destination || 'All India CBSE / State');
 
             const user = {
                 id: generateScholarId(),
@@ -761,7 +761,7 @@
                 destination: safeDest,
                 password: formData.password,
                 role: 'Student',
-                badge: safeUserType === 'Parent / Guardian' ? 'Parent / Guardian' : 'Scholar',
+                badge: safeUserType,
                 isVerified: true,
                 verifiedVia: formData.verifiedVia || 'email',
                 mentor: 'Dr. Eleanor Vance',
@@ -1526,11 +1526,8 @@
                     `;
                 } else {
                     col.innerHTML = `
-                        <a href="login.html" class="btn-header-signin">
-                            Sign In
-                        </a>
-                        <a href="signup.html" class="btn-header-signup">
-                            Sign Up <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                        <a href="https://app.hellobotz.com/auth/login" target="_blank" rel="noopener noreferrer" class="btn-clay btn-clay-primary py-2 px-4" style="font-size: 13.5px;">
+                            <i class="fa-solid fa-circle-check text-warning"></i> Get Verified
                         </a>
                     `;
                 }
@@ -1575,18 +1572,15 @@
                     li.className = 'nav-item d-lg-none mt-3 mobile-auth-item w-100';
                     li.innerHTML = `
                         <div class="pt-3 border-top w-100">
-                            <div class="d-flex gap-2 mb-2">
-                                <a href="login.html" class="btn btn-outline-primary rounded-pill w-50 fw-bold py-2 fs-13" style="border-color: var(--brand-primary); color: var(--brand-primary);">
-                                    <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Sign In
-                                </a>
-                                <a href="signup.html" class="btn btn-primary rounded-pill w-50 fw-bold py-2 fs-13 text-white" style="background-color: var(--brand-primary); border-color: var(--brand-primary);">
-                                    <i class="fa-solid fa-user-plus me-1"></i> Sign Up
+                            <div class="mb-2">
+                                <a href="https://app.hellobotz.com/auth/login" target="_blank" rel="noopener noreferrer" class="btn-clay btn-clay-primary rounded-pill w-100 fw-bold py-2 fs-13 text-white">
+                                    <i class="fa-solid fa-circle-check text-warning me-1"></i> Get Verified
                                 </a>
                             </div>
-                            <div class="p-2.5 rounded-3 bg-light text-center">
-                                <span class="fs-11 text-muted d-block mb-1">Direct Admissions Hotline</span>
-                                <a href="tel:+919845371459" class="text-decoration-none fw-bold text-dark fs-13">
-                                    <i class="fa-solid fa-phone text-success me-1"></i> +91 9845371459
+                            <div class="p-2 rounded-3 bg-light text-center">
+                                <span class="fs-11 text-muted d-block mb-1">Bengaluru Enquiry Helpline</span>
+                                <a href="tel:+918884058241" data-fixed-tel="true" class="text-decoration-none fw-bold text-dark fs-13">
+                                    <i class="fa-solid fa-phone text-success me-1"></i> +91 88840 58241
                                 </a>
                             </div>
                         </div>

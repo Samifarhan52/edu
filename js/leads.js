@@ -1584,91 +1584,21 @@ noreply@theeduconsultant.com`
                 return;
             }
 
-            const widgetHtml = `
-            <!-- Floating Connect Widget (Call vs WhatsApp vs Schedule Meeting) -->
-            <div class="edu-connect-wrapper" id="eduConnectFloat">
-                <!-- Connect Options Popover -->
-                <div class="edu-connect-card shadow-2xl" id="eduConnectCard">
-                    <div class="edu-connect-header">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="connect-logo-badge">
-                                    <i class="fa-solid fa-graduation-cap"></i>
-                                </div>
-                                <div>
-                                    <h6 class="fw-bold mb-0 text-white fs-14">The Edu Consultant</h6>
-                                    <span class="fs-11 text-white-50">Admissions & Visa Advisory</span>
-                                </div>
-                            </div>
-                            <button type="button" class="btn-close btn-close-white fs-11" id="closeConnectCardBtn" aria-label="Close"></button>
-                        </div>
-                    </div>
-                    <div class="edu-connect-body">
-                        <p class="fs-12 text-muted mb-3 fw-semibold">
-                            How would you like to connect with our senior education counselor?
-                        </p>
-                        
-                        <!-- Option 1: Direct Call (Number hidden in UI) -->
-                        <a href="tel:+919845371459" class="edu-connect-option-item call-action">
-                            <div class="option-icon-box bg-primary text-white">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div class="option-content">
-                                <div class="option-title">Direct Phone Call</div>
-                                <div class="option-subtitle">Instant Voice Consultation</div>
-                                <div class="option-tag"><i class="fa-solid fa-clock me-1"></i> Speak Now • Mon-Sat 9AM-8PM</div>
-                            </div>
-                            <i class="fa-solid fa-arrow-right option-arrow"></i>
-                        </a>
+            // Remove any legacy connect drawers and ensure a single official WhatsApp float
+            const legacyFloat = document.getElementById('eduConnectFloat');
+            if (legacyFloat) legacyFloat.remove();
+            const legacyBackdrop = document.getElementById('eduConnectBackdrop');
+            if (legacyBackdrop) legacyBackdrop.remove();
+            if (document.getElementById('eduOfficialWhatsAppFloat')) return;
 
-                        <!-- Option 2: WhatsApp Chat (Number hidden in UI) -->
-                        <a href="https://wa.me/919845371459?text=Hello%20The%20Edu%20Consultant!%20I%20would%20like%20to%20speak%20with%20a%20study%20abroad%20advising%20expert." target="_blank" rel="noopener noreferrer" class="edu-connect-option-item wa-action">
-                            <div class="option-icon-box bg-success text-white">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </div>
-                            <div class="option-content">
-                                <div class="option-title">Chat on WhatsApp</div>
-                                <div class="option-subtitle">24/7 Fast Messaging & Support</div>
-                                <div class="option-tag text-success"><i class="fa-solid fa-bolt me-1"></i> Instant Response • Official Advisor</div>
-                            </div>
-                            <i class="fa-solid fa-arrow-right option-arrow"></i>
-                        </a>
-
-                        <!-- Option 3: Schedule Meeting (Opens interactive booking modal) -->
-                        <button type="button" class="edu-connect-option-item schedule-action text-start w-100 border-0" onclick="window.EduLeads.openMeetingModal(); document.getElementById('eduConnectCard').classList.remove('active');">
-                            <div class="option-icon-box bg-warning text-dark">
-                                <i class="fa-solid fa-calendar-check"></i>
-                            </div>
-                            <div class="option-content">
-                                <div class="option-title">Schedule Advisory Meeting</div>
-                                <div class="option-subtitle">Book 1-on-1 Virtual or Lounge Session</div>
-                                <div class="option-tag text-dark fw-bold"><i class="fa-solid fa-calendar-days me-1 text-primary"></i> Pick Date & Time • Free Counseling</div>
-                            </div>
-                            <i class="fa-solid fa-arrow-right option-arrow"></i>
-                        </button>
-
-                        <div class="edu-connect-footer">
-                            <div class="d-flex align-items-center justify-content-between fs-11 text-muted">
-                                <span><i class="fa-solid fa-envelope me-1 text-primary"></i> enquiry@theeduconsultant.com</span>
-                                <span><i class="fa-solid fa-envelope me-1 text-danger"></i> farazahamad201@gmail.com</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Floating Trigger Button -->
-                <button type="button" class="edu-connect-pill-btn shadow-lg" id="toggleConnectCardBtn" aria-label="Connect with Counselor">
-                    <span class="connect-ping-ring"></span>
-                    <span class="connect-btn-icons">
-                        <i class="fa-solid fa-phone text-warning"></i>
-                        <i class="fa-brands fa-whatsapp text-success fs-5"></i>
-                    </span>
-                    <span class="connect-btn-text">Connect With Us</span>
-                </button>
-            </div>`;
-
-            document.body.insertAdjacentHTML('beforeend', widgetHtml);
-            this.bindConnectEvents();
+            const waHtml = `
+            <a href="https://wa.me/918050854449" target="_blank" rel="noopener noreferrer"
+               id="eduOfficialWhatsAppFloat" class="edu-wa-official-float" aria-label="Chat on WhatsApp">
+                <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M16 2C8.268 2 2 8.268 2 16c0 2.467.646 4.868 1.874 6.982L2.046 29.68a.75.75 0 0 0 .923.924l6.87-1.802A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm7.185 19.622c-.302.852-1.758 1.627-2.426 1.727-.627.094-1.422.133-2.297-.145-.53-.169-1.211-.397-2.081-.773-3.662-1.582-6.053-5.276-6.235-5.519-.182-.243-1.488-1.981-1.488-3.779 0-1.797.94-2.681 1.273-3.047.334-.366.729-.457.972-.457.243 0 .486.002.699.013.224.011.525-.085.821.627.302.729 1.031 2.52 1.122 2.703.091.182.152.395.03.638-.121.243-.182.395-.364.608-.182.213-.384.476-.547.638-.182.182-.372.38-.16.745.213.365.944 1.559 2.027 2.524 1.392 1.24 2.567 1.624 2.931 1.807.365.182.578.152.79-.091.213-.243.912-1.064 1.155-1.429.243-.365.486-.304.82-.182.334.122 2.126 1.003 2.491 1.185.365.182.608.274.699.426.091.152.091.88-.211 1.732z" fill="#ffffff"/>
+                </svg>
+            </a>`;
+            document.body.insertAdjacentHTML('beforeend', waHtml);
         },
 
         // ======================================================================

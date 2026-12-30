@@ -252,14 +252,14 @@ The Edu Consultant's visa division conducts realistic one-on-one consular mock i
         }
     ];
 
-    // Default Site Announcement
+    // Default Site Announcement (disabled per site design)
     const DEFAULT_ANNOUNCEMENT = {
-        enabled: true,
-        urgency: 'gold', // 'info', 'gold', 'urgent'
-        title: 'Fall 2026 Admissions Now Open!',
-        badge: 'Priority Intake',
-        message: '100% Free Counseling & Official University Application Fee Waivers available this week.',
-        ctaText: 'Claim Your Waiver',
+        enabled: false,
+        urgency: 'gold',
+        title: '',
+        badge: '',
+        message: '',
+        ctaText: '',
         ctaLink: 'contact-us.html'
     };
 
@@ -1219,7 +1219,7 @@ Start internship networking during your second semester. Utilize university care
                 document.querySelectorAll('.global-phone-val').forEach(el => el.textContent = s.supportPhone);
                 const pDisp = document.getElementById('sidebarPhoneDisplay');
                 if (pDisp) pDisp.textContent = s.supportPhone;
-                document.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = 'tel:' + s.supportPhone.replace(/[^0-9+]/g, ''));
+                document.querySelectorAll('a[href^="tel:"]:not([data-fixed-tel])').forEach(a => a.href = 'tel:' + s.supportPhone.replace(/[^0-9+]/g, ''));
             }
 
             // Support Email
@@ -1290,39 +1290,12 @@ Start internship networking during your second semester. Utilize university care
             }, 4200);
         },
 
-        // --- PUBLIC SITE: DYNAMIC ANNOUNCEMENT BANNER ---
+        // --- PUBLIC SITE: DYNAMIC ANNOUNCEMENT BANNER (Disabled) ---
         renderAnnouncementBanner: function () {
-            const bannerData = this.getAnnouncement();
-            if (!bannerData || !bannerData.enabled) return;
-
-            // Only render once at top of body if not already present
-            if (document.querySelector('.edu-dynamic-announcement-bar')) return;
-
-            const bar = document.createElement('div');
-            bar.className = 'edu-dynamic-announcement-bar';
-            
-            const isGold = bannerData.urgency === 'gold';
-            bar.innerHTML = `
-                <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2 py-2">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="badge ${isGold ? 'bg-warning text-dark' : 'bg-danger text-white'} fw-bold px-2 py-1 rounded-pill" style="font-size: 11px;">
-                            <i class="fa-solid fa-bolt me-1"></i> ${bannerData.badge || 'Update'}
-                        </span>
-                        <span class="fw-semibold text-white fs-13">
-                            <b>${bannerData.title}</b> ${bannerData.message}
-                        </span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="${bannerData.ctaLink || 'contact-us.html'}" class="btn btn-sm btn-warning rounded-pill px-3 py-1 fw-bold fs-12 text-decoration-none" style="background-color: var(--button); color: var(--brand-primary); border: none;">
-                            ${bannerData.ctaText || 'Learn More'} <i class="fa-solid fa-arrow-right ms-1"></i>
-                        </a>
-                        <button type="button" class="btn btn-sm text-white-50 p-0 border-0 ms-2" onclick="this.closest('.edu-dynamic-announcement-bar').remove()" title="Dismiss">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.body.prepend(bar);
+            const existing = document.querySelector('.edu-dynamic-announcement-bar');
+            if (existing) existing.remove();
+            try { localStorage.removeItem(STORAGE_ANNOUNCEMENT); } catch (e) {}
+            return;
         },
 
         // --- PUBLIC SITE: MOBILE FLOATING BOTTOM DOCK ---
@@ -1339,63 +1312,57 @@ Start internship networking during your second semester. Utilize university care
             dock.setAttribute('aria-label', 'Mobile Navigation Bar');
 
             const isHome = currentPage === '' || currentPage === 'index.html';
-            const isUnis = currentPage === 'universities-list.html';
-            const isBlogs = currentPage === 'blog-list.html';
-            const user = (window.edAuth && window.edAuth.getUser) ? window.edAuth.getUser() : null;
-            const isStaff = user && (user.role === 'Admin' || user.role === 'Counselor' || (user.role && user.role.toLowerCase().includes('director')));
-            const fifthHref = isStaff ? 'admin-dashboard.html' : 'student-dashboard.html';
-            const fifthLabel = isStaff ? 'Admin' : 'Portal';
-            const fifthIcon = isStaff ? 'fa-sliders' : 'fa-graduation-cap';
-            const isFifthActive = currentPage === fifthHref;
+            const isAbout = currentPage === 'about-us-details.html';
+            const isContact = currentPage === 'contact-us.html';
 
             dock.innerHTML = `
                 <a href="index.html" class="dock-item ${isHome ? 'active' : ''}">
                     <i class="fa-solid fa-house"></i>
                     <span>Home</span>
                 </a>
-                <a href="universities-list.html" class="dock-item ${isUnis ? 'active' : ''}">
-                    <i class="fa-solid fa-building-columns"></i>
-                    <span>Universities</span>
+                <a href="index.html#pricingSection" class="dock-item">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Pricing</span>
                 </a>
-                <button type="button" class="dock-item dock-item-highlight" id="dockConnectTrigger" title="Connect With Us (Call & WhatsApp)">
-                    <div class="dock-highlight-circle" style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);">
-                        <i class="fa-solid fa-phone-volume text-white" style="font-size: 15px;"></i>
+                <a href="https://wa.me/918050854449" target="_blank" rel="noopener noreferrer" class="dock-item dock-item-highlight" aria-label="Chat on WhatsApp">
+                    <div class="dock-highlight-circle" style="background: #25D366; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);">
+                        <i class="fa-brands fa-whatsapp text-white" style="font-size: 18px;"></i>
                     </div>
-                    <span style="font-weight: 800; color: #15803d;">Connect</span>
-                </button>
-                <a href="blog-list.html" class="dock-item ${isBlogs ? 'active' : ''}">
-                    <div class="position-relative">
-                        <i class="fa-solid fa-newspaper"></i>
-                        <span class="dock-badge-dot"></span>
-                    </div>
-                    <span>Articles</span>
+                    <span style="font-weight: 800; color: #15803d;">WhatsApp</span>
                 </a>
-                <a href="${fifthHref}" class="dock-item ${isFifthActive ? 'active' : ''}">
-                    <i class="fa-solid ${fifthIcon}"></i>
-                    <span>${fifthLabel}</span>
+                <a href="about-us-details.html" class="dock-item ${isAbout ? 'active' : ''}">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About Us</span>
+                </a>
+                <a href="https://hellobotz.in/form/" target="_blank" rel="noopener noreferrer" class="dock-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
                 </a>
             `;
 
             document.body.appendChild(dock);
 
-            // Connect Trigger in Mobile Dock (Toggles native bottom sheet action drawer)
-            const dockConnect = document.getElementById('dockConnectTrigger');
-            if (dockConnect) {
-                const handleConnect = (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    if (window.EduLeads && typeof window.EduLeads.toggleConnectCard === 'function') {
-                        window.EduLeads.toggleConnectCard();
-                    } else {
-                        const card = document.getElementById('eduConnectCard');
-                        if (card) {
-                            card.classList.toggle('active');
-                        } else if (window.EduLeads && typeof window.EduLeads.openMeetingModal === 'function') {
-                            window.EduLeads.openMeetingModal();
+            // Shrink header logo smoothly when scrolling down; keep larger brand presence at top
+            const headerEl = document.querySelector('.clay-header');
+            if (headerEl) {
+                const syncHeaderScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 24);
+                syncHeaderScroll();
+                window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+            }
+
+            // Elevate header during open offcanvas & auto-close offcanvas when clicking in-page anchor links
+            const offcanvasEl = document.getElementById('offcanvasNavbar');
+            if (offcanvasEl && headerEl) {
+                offcanvasEl.addEventListener('show.bs.offcanvas', () => headerEl.classList.add('edu-drawer-open'));
+                offcanvasEl.addEventListener('hidden.bs.offcanvas', () => headerEl.classList.remove('edu-drawer-open'));
+                offcanvasEl.querySelectorAll('a.nav-link[href*="#"]').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.bootstrap && window.bootstrap.Offcanvas) {
+                            const inst = window.bootstrap.Offcanvas.getInstance(offcanvasEl);
+                            if (inst) inst.hide();
                         }
-                    }
-                };
-                dockConnect.addEventListener('click', handleConnect);
+                    });
+                });
             }
         },
 

@@ -24,22 +24,26 @@ AddDefaultCharset UTF-8
     RewriteEngine On
     RewriteBase /
 
-    # Force HTTPS (SSL) on Hostinger
-    RewriteCond %{HTTPS} off [OR]
+    # Allow Let's Encrypt / ACME domain verification
+    RewriteRule ^(\.well-known/) - [L]
+
+    # Force HTTPS behind Hostinger / LiteSpeed reverse proxy
+    SetEnvIf X-Forwarded-Proto "https" HTTPS=on
+    RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-    # Quick Aliases: Redirect /admin or /admin/ directly to /admin-dashboard.html
-    RewriteRule ^admin/?$ admin-dashboard.html [NC,L,R=301]
+    # Route legacy local login/signup cleanly to official HelloBotz Portal
+    RewriteRule ^(login|signup)(\.html)?/?$ https://app.hellobotz.com/auth/login [NC,L,R=302]
 
-    # Clean URLs: Allow accessing pages without .html extension (e.g., /blog-list -> blog-list.html)
+    # Block direct exposure of legacy admin/dashboard, agent tooling & config files
+    RewriteRule ^(\.git|\.agents|\.env|admin|admin-dashboard(\.html)?|student-dashboard(\.html)?|vercel\.json|composer\.|package\.|.*\.sql|.*\.log|.*\.bak|.*\.jsonl) - [F,L,NC]
+
+    # Clean URLs: Allow accessing pages without .html extension (e.g., /about-us-details -> about-us-details.html)
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}\.html -f
     RewriteRule ^([^\.]+)$ $1.html [NC,L]
-
-    # Block access to git, env, backups, and sensitive configuration files
-    RewriteRule ^(\.git|\.env|composer\.|package\.|.*\.sql|.*\.log|.*\.bak|.*\.jsonl) - [F,L,NC]
 </IfModule>
 
 # 3. DIRECTORY PROTECTION & FILE HARDENING
@@ -141,12 +145,21 @@ ServerSignature Off
     # Restrict risky device APIs
     Header always set Permissions-Policy "geolocation=(self), microphone=(), camera=()"
 
-    # HTTP Strict Transport Security (HSTS)
+    # HTTP Strict Transport Security (HSTS - works reliably on Hostinger & proxies)
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+
+    # Strict Content Security Policy & Cross-Origin Isolation
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https://maps.gstatic.com https://maps.googleapis.com; frame-src 'self' https://www.google.com https://maps.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://hellobotz.in https://app.hellobotz.com https://www.elavatex.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
 
     # Cache-Control overrides for static media
     <FilesMatch "\.(ico|jpe?g|png|gif|webp|avif|svg|woff2?|ttf)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    <FilesMatch "\.pdf$">
+        Header set Cache-Control "public, max-age=86400, must-revalidate"
     </FilesMatch>
 
     <FilesMatch "\.(css|js)$">
