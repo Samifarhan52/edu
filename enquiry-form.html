@@ -197,16 +197,25 @@
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes eduFormSectionFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
         body.is-revealed .form-card {
-            animation: eduFormCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: eduFormCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         body.is-revealed .form-section {
-            animation: eduFormCardEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: eduFormSectionFade 0.32s ease forwards;
         }
-        body.is-revealed .form-section:nth-of-type(2) { animation-delay: 0.05s; }
-        body.is-revealed .form-section:nth-of-type(3) { animation-delay: 0.10s; }
-        body.is-revealed .form-section:nth-of-type(4) { animation-delay: 0.15s; }
-        body.is-revealed .form-section:nth-of-type(5) { animation-delay: 0.20s; }
+        body.is-revealed .form-section:nth-of-type(2) { animation-delay: 0.04s; }
+        body.is-revealed .form-section:nth-of-type(3) { animation-delay: 0.08s; }
+        body.is-revealed .form-section:nth-of-type(4) { animation-delay: 0.12s; }
+        body.is-revealed .form-section:nth-of-type(5) { animation-delay: 0.16s; }
+        .form-section.is-dropdown-open,
+        .form-section:has(.multi-select.is-open) {
+            position: relative;
+            z-index: 120;
+        }
         @media (prefers-reduced-motion: reduce) {
             #eduFormEntryOverlay, .edu-fentry-shimmer { display: none !important; }
             body.is-revealed .form-card, body.is-revealed .form-section { animation: none !important; }
@@ -577,9 +586,9 @@
             background: #ffffff;
             border: 1.5px solid #cde2db;
             border-radius: 12px;
-            box-shadow: 0 18px 36px rgba(20, 65, 54, 0.16);
+            box-shadow: 0 20px 40px rgba(20, 65, 54, 0.20);
             padding: 8px;
-            z-index: 40;
+            z-index: 220;
             max-height: 260px;
             overflow-y: auto;
             overscroll-behavior: contain;
@@ -942,16 +951,25 @@
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes eduFormSectionFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
         body.is-revealed .form-card {
-            animation: eduFormCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: eduFormCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         body.is-revealed .form-section {
-            animation: eduFormCardEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: eduFormSectionFade 0.32s ease forwards;
         }
-        body.is-revealed .form-section:nth-of-type(2) { animation-delay: 0.05s; }
-        body.is-revealed .form-section:nth-of-type(3) { animation-delay: 0.10s; }
-        body.is-revealed .form-section:nth-of-type(4) { animation-delay: 0.15s; }
-        body.is-revealed .form-section:nth-of-type(5) { animation-delay: 0.20s; }
+        body.is-revealed .form-section:nth-of-type(2) { animation-delay: 0.04s; }
+        body.is-revealed .form-section:nth-of-type(3) { animation-delay: 0.08s; }
+        body.is-revealed .form-section:nth-of-type(4) { animation-delay: 0.12s; }
+        body.is-revealed .form-section:nth-of-type(5) { animation-delay: 0.16s; }
+        .form-section.is-dropdown-open,
+        .form-section:has(.multi-select.is-open) {
+            position: relative;
+            z-index: 120;
+        }
         @media (prefers-reduced-motion: reduce) {
             #eduFormEntryOverlay, .edu-fentry-shimmer { display: none !important; }
             body.is-revealed .form-card, body.is-revealed .form-section { animation: none !important; }
@@ -1375,15 +1393,18 @@
             }
 
             // Multi-select interactions
+            const multiSection = multiSelect.closest('.form-section');
             multiTrigger.addEventListener('click', () => {
                 const willOpen = !multiSelect.classList.contains('is-open');
                 multiSelect.classList.toggle('is-open', willOpen);
+                if (multiSection) multiSection.classList.toggle('is-dropdown-open', willOpen);
                 multiTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
             });
 
             document.addEventListener('click', (e) => {
                 if (!multiSelect.contains(e.target)) {
                     multiSelect.classList.remove('is-open');
+                    if (multiSection) multiSection.classList.remove('is-dropdown-open');
                     multiTrigger.setAttribute('aria-expanded', 'false');
                 }
             });
