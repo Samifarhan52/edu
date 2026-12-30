@@ -143,8 +143,7 @@
     let shouldPlayEntry = false;
     try {
         const forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
-        const entryPlayed = sessionStorage.getItem(ENTRY_KEY) === '1';
-        if (!arrivedDest && (forceIntro || !entryPlayed)) {
+        if (!arrivedDest && forceIntro) {
             shouldPlayEntry = true;
         }
     } catch (e) {}
@@ -165,7 +164,7 @@
                 requestAnimationFrame(() => {
                     curtain.classList.remove('is-arriving-hold');
                     curtain.classList.add('is-leaving');
-                    txSafetyTimer = setTimeout(clearRedirectCurtain, 280);
+                    txSafetyTimer = setTimeout(clearRedirectCurtain, 220);
                 });
             });
         } else if (shouldPlayEntry) {
@@ -244,12 +243,12 @@
                 curtain.classList.add('is-entering');
             });
 
-            txSafetyTimer = setTimeout(clearRedirectCurtain, 1400);
+            txSafetyTimer = setTimeout(clearRedirectCurtain, 1000);
 
-            // Navigate immediately once bloom covers screen cleanly
+            // Navigate immediately once GPU curtain fades in
             setTimeout(() => {
                 window.location.href = targetUrl.href;
-            }, 190);
+            }, 140);
         });
 
         // Subtle viewport reveal for sections

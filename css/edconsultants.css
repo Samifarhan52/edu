@@ -3,8 +3,6 @@
    Matching The Edu Consultant Colors, Typography, Buttons, Entry Reveals & Components
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap");
-
 :root {
     --brand-primary: #000064;
     --sidebar-bg: #000064;
@@ -43,7 +41,7 @@
 }
 
 body {
-    font-family: "Nunito Sans", "Inter", sans-serif;
+    font-family: "Inter", sans-serif;
     color: var(--para-text);
     background-color: #ffffff;
     line-height: 1.6;
@@ -52,7 +50,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     color: var(--title-text);
-    font-family: "Poppins", "Nunito Sans", sans-serif;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
     font-weight: 700;
     line-height: 1.3;
 }
@@ -60,7 +58,7 @@ h1, h2, h3, h4, h5, h6 {
 a {
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 /* Background helpers */
@@ -199,7 +197,7 @@ a {
     background-color: #ffffff;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     padding: 14px 0;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .ld-header-wrap {
@@ -663,7 +661,7 @@ a {
     border: 4px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
     animation: playGlow 2s infinite;
 }
 
@@ -1019,7 +1017,7 @@ a {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--stroke);
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -1094,7 +1092,7 @@ a {
     padding: 30px 20px;
     text-align: center;
     border: 1px solid var(--stroke);
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .choose-item:hover {
@@ -1187,7 +1185,7 @@ a {
     border-radius: 14px;
     padding: 16px 18px;
     box-shadow: 0 4px 16px rgba(0, 0, 100, 0.05);
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .footer-location-card:hover {
@@ -1809,7 +1807,7 @@ a {
     border-bottom: 2px solid var(--button);
     position: relative;
     z-index: 1002;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 /* ==========================================================================
@@ -1917,7 +1915,7 @@ a {
     bottom: 25px;
     left: 25px;
     z-index: 99999 !important;
-    font-family: "Nunito Sans", "Inter", sans-serif;
+    font-family: "Inter", sans-serif;
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -2285,675 +2283,3 @@ a {
     white-space: pre-wrap;
     color: #1e293b;
 }
-
-/* ==============================================================================
-   ENTRY REVEAL COMPONENT (Homepage Website Opening Intro - 3 to 4 Seconds)
-   Sequence: 1. Animated Logo Glow -> 2. "The Edu Consultant" Typography -> 3. Smooth Landing Reveal
-   ============================================================================== */
-body.reveal-active {
-    overflow: hidden !important;
-    height: 100vh !important;
-}
-
-#eduEntryReveal,
-.edu-entry-reveal-overlay {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    z-index: 2147483647 !important;
-    background: radial-gradient(circle at 50% 45%, #000064 0%, #000038 55%, #000018 100%) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    pointer-events: all !important;
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease !important;
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-}
-
-#eduEntryReveal.reveal-dismissed,
-.edu-entry-reveal-overlay.dismissed {
-    opacity: 0 !important;
-    transform: scale(1.05) !important;
-    filter: blur(8px) !important;
-    pointer-events: none !important;
-    visibility: hidden !important;
-}
-
-.edu-reveal-backdrop-glow,
-.reveal-ambient-glow {
-    position: absolute;
-    width: 480px;
-    height: 480px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 220, 60, 0.22) 0%, rgba(251, 84, 33, 0.1) 40%, transparent 70%);
-    filter: blur(40px);
-    pointer-events: none;
-    animation: revealGlowPulse 2.8s infinite alternate ease-in-out;
-}
-
-.edu-reveal-skip-btn,
-.btn-reveal-skip {
-    position: absolute !important;
-    top: 24px !important;
-    right: 28px !important;
-    z-index: 10 !important;
-    background: rgba(255, 255, 255, 0.12) !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    color: #ffffff !important;
-    border-radius: 50px !important;
-    padding: 7px 18px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.5px !important;
-    cursor: pointer !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    transition: all 0.2s ease !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    line-height: 1 !important;
-    outline: none !important;
-}
-.edu-reveal-skip-btn:hover,
-.btn-reveal-skip:hover {
-    background: rgba(255, 255, 255, 0.25) !important;
-    border-color: rgba(255, 255, 255, 0.5) !important;
-    transform: translateY(-1px) !important;
-}
-
-.edu-reveal-stage,
-.reveal-stage {
-    text-align: center;
-    position: relative;
-    z-index: 2;
-    max-width: 580px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Step 1: Animated Graduation Emblem */
-.edu-reveal-emblem-wrap,
-.reveal-logo-wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-    animation: revealEmblemEntrance 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-.edu-reveal-halo,
-.reveal-logo-halo {
-    position: absolute;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(245, 220, 60, 0.45) 0%, transparent 70%);
-    filter: blur(14px);
-    animation: revealHaloBreath 2s infinite alternate;
-}
-
-.edu-reveal-emblem,
-.reveal-logo-circle {
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f5dc3c 0%, #fb5421 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #000064;
-    font-size: 44px;
-    box-shadow: 0 0 45px rgba(245, 220, 60, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.85);
-    position: relative;
-    z-index: 2;
-}
-
-/* Step 2: "The Edu Consultant" Name Reveal */
-.edu-reveal-content,
-.reveal-brand-text {
-    opacity: 0;
-    transform: translateY(18px);
-    animation: revealContentEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.edu-reveal-title,
-.reveal-title {
-    font-size: 38px;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -0.5px;
-    margin: 0 0 6px 0;
-    line-height: 1.15;
-}
-
-.edu-reveal-title span,
-.reveal-title .reveal-highlight {
-    color: #f5dc3c;
-    text-shadow: 0 0 24px rgba(245, 220, 60, 0.6);
-}
-
-.edu-reveal-tagline,
-.reveal-subtitle {
-    font-size: 15px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-    letter-spacing: 0.3px;
-    margin: 0 0 22px 0;
-}
-
-.edu-reveal-bar-track,
-.reveal-progress-container {
-    width: 220px;
-    height: 3px;
-    background: rgba(255, 255, 255, 0.16);
-    border-radius: 50px;
-    margin: 0 auto;
-    overflow: hidden;
-}
-
-.edu-reveal-bar-fill,
-.reveal-progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #f5dc3c, #fb5421);
-    border-radius: 50px;
-    animation: revealBarProgress 3.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes revealEmblemEntrance {
-    0% { transform: scale(0.15); opacity: 0; }
-    70% { transform: scale(1.08); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes revealContentEntrance {
-    0% { transform: translateY(18px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes revealBarProgress {
-    0% { width: 0%; }
-    100% { width: 100%; }
-}
-
-@keyframes revealHaloBreath {
-    0% { transform: scale(0.9); opacity: 0.35; }
-    100% { transform: scale(1.2); opacity: 0.75; }
-}
-
-@keyframes revealGlowPulse {
-    0% { transform: scale(0.85); opacity: 0.25; }
-    100% { transform: scale(1.15); opacity: 0.55; }
-}
-
-@media (max-width: 576px) {
-    .edu-reveal-title, .reveal-title { font-size: 28px !important; }
-    .edu-reveal-tagline, .reveal-subtitle { font-size: 13px !important; }
-    .edu-reveal-emblem, .reveal-logo-circle { width: 74px !important; height: 74px !important; font-size: 34px !important; }
-    .edu-reveal-skip-btn, .btn-reveal-skip { top: 16px !important; right: 16px !important; padding: 6px 14px !important; font-size: 11px !important; }
-}
-
-/* ==============================================================================
-   ELEVATEX DEVELOPER SIGNATURE & MODAL COMPONENT
-   ============================================================================== */
-.btn-elevatex-developer {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 18px;
-    border-radius: 50px;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    color: #1e293b;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 100, 0.04);
-    outline: none;
-    line-height: 1;
-}
-
-.btn-elevatex-developer:hover {
-    background: #f8fafc;
-    border-color: #000064;
-    color: #000064;
-    box-shadow: 0 4px 18px rgba(0, 0, 100, 0.12);
-    transform: translateY(-2px);
-}
-
-.elevatex-pulse-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-    display: inline-block;
-    animation: elevatexPulseDot 2s infinite ease-in-out;
-}
-
-.elevatex-dev-label {
-    color: #64748b;
-    font-weight: 600;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-}
-
-.elevatex-brand-title {
-    color: #000064;
-    font-weight: 800;
-    font-size: 13px;
-    letter-spacing: 0.3px;
-    transition: color 0.2s ease;
-}
-
-.btn-elevatex-developer:hover .elevatex-brand-title {
-    color: #2563eb;
-}
-
-.elevatex-dev-arrow {
-    color: #2563eb;
-    font-size: 11px;
-    display: inline-flex;
-    align-items: center;
-    transition: transform 0.2s ease;
-}
-
-.btn-elevatex-developer:hover .elevatex-dev-arrow {
-    transform: translate(2px, -2px);
-    color: #1d4ed8;
-}
-
-@keyframes elevatexPulseDot {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.55; }
-}
-
-/* ElavateX Showcase & Inquiry Modal */
-.elevatex-modal-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(3, 7, 18, 0.85);
-    backdrop-filter: blur(10px);
-    z-index: 99999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-.elevatex-modal-backdrop.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.elevatex-modal-card {
-    background: #0b1120;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px;
-    width: 100%;
-    max-width: 640px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 35px rgba(99, 102, 241, 0.25);
-    color: #f1f5f9;
-    transform: scale(0.95) translateY(10px);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.elevatex-modal-backdrop.active .elevatex-modal-card {
-    transform: scale(1) translateY(0);
-}
-
-.elevatex-card-header {
-    background: linear-gradient(135deg, #070d19 0%, #111827 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.elevatex-logo-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #6366f1, #00f0ff);
-    color: #0b1120;
-    font-weight: 900;
-    font-size: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 16px rgba(99, 102, 241, 0.5);
-    letter-spacing: -0.5px;
-}
-
-.elevatex-verified-pill {
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    color: #34d399;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 50px;
-}
-
-.elevatex-header-tagline {
-    font-size: 12px;
-    color: #94a3b8;
-    display: block;
-}
-
-.elevatex-close-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #94a3b8;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-.elevatex-close-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-}
-
-.elevatex-card-body {
-    padding: 24px;
-}
-
-.elevatex-intro-box {
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 3px solid #6366f1;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-}
-
-.elevatex-capability-pill {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    height: 100%;
-}
-
-.elevatex-quick-actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-@media (max-width: 576px) {
-    .elevatex-quick-actions {
-        grid-template-columns: 1fr;
-    }
-}
-
-.btn-elevatex-contact {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #ffffff;
-    transition: all 0.2s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.btn-elevatex-contact.wa-glow {
-    background: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.25);
-    color: #34d399;
-}
-.btn-elevatex-contact.wa-glow:hover {
-    background: #10b981;
-    color: #0b1120;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4);
-}
-.btn-elevatex-contact.call-glow {
-    background: rgba(245, 158, 11, 0.1);
-    border-color: rgba(245, 158, 11, 0.25);
-    color: #fbbf24;
-}
-.btn-elevatex-contact.call-glow:hover {
-    background: #f59e0b;
-    color: #0b1120;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
-}
-.btn-elevatex-contact.mail-glow {
-    background: rgba(99, 102, 241, 0.1);
-    border-color: rgba(99, 102, 241, 0.25);
-    color: #818cf8;
-}
-.btn-elevatex-contact.mail-glow:hover {
-    background: #6366f1;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
-}
-
-.elevatex-form-wrapper {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 18px;
-}
-
-.elevatex-input {
-    background: rgba(15, 23, 42, 0.8) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    color: #ffffff !important;
-    font-size: 13.5px !important;
-    border-radius: 10px !important;
-    padding: 10px 14px !important;
-}
-.elevatex-input:focus {
-    border-color: #6366f1 !important;
-    box-shadow: 0 0 10px rgba(99, 102, 241, 0.3) !important;
-}
-.elevatex-input::placeholder {
-    color: #64748b !important;
-}
-
-.btn-elevatex-submit {
-    background: linear-gradient(135deg, #6366f1, #00f0ff);
-    color: #0b1120;
-    font-weight: 800;
-    font-size: 13.5px;
-    border: none;
-    border-radius: 50px;
-    padding: 10px 22px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.2s ease;
-}
-.btn-elevatex-submit:hover {
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
-    transform: translateY(-2px);
-}
-
-.elevatex-card-footer {
-    background: #070d19;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.elevatex-header-site-btn {
-    background: rgba(37, 99, 235, 0.16) !important;
-    border: 1px solid rgba(59, 130, 246, 0.35) !important;
-    color: #60a5fa !important;
-    font-size: 11.5px !important;
-    font-weight: 700 !important;
-    padding: 4px 12px !important;
-    border-radius: 50px !important;
-    text-decoration: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-    transition: all 0.2s ease !important;
-}
-.elevatex-header-site-btn:hover {
-    background: #2563eb !important;
-    color: #ffffff !important;
-    border-color: #3b82f6 !important;
-    transform: translateY(-1px) !important;
-}
-
-.elevatex-site-banner {
-    background: rgba(37, 99, 235, 0.1) !important;
-    border: 1px solid rgba(59, 130, 246, 0.25) !important;
-    border-radius: 10px !important;
-    padding: 9px 14px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    margin-bottom: 14px !important;
-    font-size: 12.5px !important;
-    color: #93c5fd !important;
-}
-.elevatex-site-banner a {
-    color: #38bdf8 !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 5px !important;
-}
-.elevatex-site-banner a:hover {
-    text-decoration: underline !important;
-}
-
-.elevatex-submission-dialog {
-    background: linear-gradient(145deg, #0f172a 0%, #070d19 100%) !important;
-    border: 1px solid rgba(59, 130, 246, 0.35) !important;
-    border-radius: 18px !important;
-    padding: 28px 24px !important;
-    text-align: center !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(37, 99, 235, 0.25) !important;
-    animation: elevatexDialogEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
-}
-
-@keyframes elevatexDialogEntrance {
-    0% { transform: scale(0.9); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-.elevatex-dialog-icon {
-    width: 68px !important;
-    height: 68px !important;
-    border-radius: 50% !important;
-    background: rgba(16, 185, 129, 0.15) !important;
-    border: 2px solid #10b981 !important;
-    color: #10b981 !important;
-    font-size: 32px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-bottom: 16px !important;
-    box-shadow: 0 0 24px rgba(16, 185, 129, 0.4) !important;
-}
-
-.elevatex-site-promo-card {
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 14px !important;
-    padding: 16px !important;
-    margin: 20px 0 !important;
-}
-
-.btn-elevatex-visit-site {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    width: 100% !important;
-    background: linear-gradient(135deg, #2563eb, #00f0ff) !important;
-    color: #070d19 !important;
-    font-weight: 800 !important;
-    font-size: 14.5px !important;
-    padding: 12px 20px !important;
-    border-radius: 50px !important;
-    text-decoration: none !important;
-    transition: all 0.25s ease !important;
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.45) !important;
-    border: none !important;
-}
-.btn-elevatex-visit-site:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 0 28px rgba(0, 240, 255, 0.7) !important;
-    color: #070d19 !important;
-}
-
-.btn-elevatex-wa-reopen {
-    background: rgba(16, 185, 129, 0.15) !important;
-    border: 1px solid rgba(16, 185, 129, 0.35) !important;
-    color: #34d399 !important;
-    border-radius: 50px !important;
-    padding: 8px 18px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    transition: all 0.2s ease !important;
-}
-.btn-elevatex-wa-reopen:hover {
-    background: #10b981 !important;
-    color: #070d19 !important;
-}
-
-.btn-elevatex-modal-close {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    color: #cbd5e1 !important;
-    border-radius: 50px !important;
-    padding: 8px 20px !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
-}
-.btn-elevatex-modal-close:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
-    color: #ffffff !important;
-}
-

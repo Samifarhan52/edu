@@ -34,12 +34,7 @@ body.clay-theme {
     color: var(--clay-ink);
 }
 
-.edu-screen-section,
-#faqSection,
-.footer-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 520px;
-}
+/* Smooth document flow without content-visibility height jumps */
 
 /* ==========================================================================
    Animated Color-Shifting Keyframes
@@ -61,22 +56,13 @@ body.clay-theme {
 }
 
 @keyframes clayRevealUp {
-    from { opacity: 0; transform: translateY(24px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* ==========================================================================
-   Pre-Paint Masks (Zero-FOUC / Zero-Flash between Entry & Page Redirects)
+   Pre-Paint Mask (Page Redirect Transition Only - Instant First Paint Hero)
    ========================================================================== */
-html.edu-entry-active::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 2147483599;
-    background: linear-gradient(160deg, #ffffff 0%, #f8f6ff 100%);
-    pointer-events: none;
-}
-
 html.edu-tx-arriving::after {
     content: "";
     position: fixed;
@@ -267,34 +253,30 @@ html.edu-tx-arriving::after {
     overflow: hidden;
     pointer-events: none;
     opacity: 0;
-    clip-path: circle(0% at var(--tx-x) var(--tx-y));
-    transition: clip-path 0.22s cubic-bezier(0.76, 0, 0.24, 1),
-                opacity 0.14s ease,
-                transform 0.24s cubic-bezier(0.76, 0, 0.24, 1);
-    will-change: clip-path, transform, opacity;
+    transform: translateY(12px) scale(0.98);
+    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
 }
 
 #eduPageTransitionCurtain.is-entering {
     opacity: 1;
     pointer-events: all;
-    clip-path: circle(158% at var(--tx-x) var(--tx-y));
+    transform: translateY(0) scale(1);
 }
 
 #eduPageTransitionCurtain.is-arriving-hold {
     opacity: 1;
     pointer-events: none;
-    clip-path: circle(158% at 50% 50%);
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     transition: none !important;
 }
 
 #eduPageTransitionCurtain.is-leaving {
     opacity: 0;
     pointer-events: none;
-    clip-path: circle(158% at 50% 50%);
     transform: translateY(-100%);
-    transition: transform 0.26s cubic-bezier(0.76, 0, 0.24, 1),
-                opacity 0.20s ease 0.06s;
+    transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1),
+                opacity 0.16s ease 0.04s;
 }
 
 .edu-tx-glow-a,
@@ -410,7 +392,7 @@ html.edu-tx-arriving::after {
 }
 
 .clay-page-stagger {
-    animation: clayRevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: clayRevealUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ==========================================================================
@@ -458,9 +440,8 @@ html.edu-tx-arriving::after {
     border: 2px solid rgba(255, 255, 255, 0.92);
     box-shadow: var(--clay-shadow-combo);
     position: relative;
-    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.38s ease,
-                border-color 0.38s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.24s ease;
 }
 
 .clay-card-royal {
@@ -495,18 +476,13 @@ html.edu-tx-arriving::after {
 .clay-hover-shift {
     position: relative;
     z-index: 1;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.36s ease,
-                border-color 0.3s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.24s ease;
 }
 
 .clay-hover-shift:hover {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     border-color: rgba(91, 33, 182, 0.25) !important;
-    box-shadow: 0 28px 54px -14px rgba(30, 27, 75, 0.16),
-                0 10px 20px -8px rgba(91, 33, 182, 0.08),
-                inset 0 6px 14px rgba(255, 255, 255, 0.98),
-                inset 0 -4px 10px rgba(91, 33, 182, 0.05);
 }
 
 /* Tactile Clay Pill & Color-Shifting Buttons */
@@ -2183,19 +2159,21 @@ html.edu-tx-arriving::after {
    Official High-DPI Brand Logos, Credit Pills & WhatsApp Float
    ========================================================================== */
 .edu-brand-logo-img {
-    height: 62px;
+    height: 54px;
     width: auto;
     display: block;
     object-fit: contain;
-    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: left center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
 }
 
 .clay-header.is-scrolled {
-    box-shadow: 0 14px 34px -10px rgba(46, 2, 109, 0.14);
+    box-shadow: 0 12px 28px -10px rgba(46, 2, 109, 0.14);
 }
 
 .clay-header.is-scrolled .edu-brand-logo-img {
-    height: 46px;
+    transform: scale(0.84);
 }
 
 .edu-topbar-hellobotz {
@@ -2327,7 +2305,7 @@ html.edu-tx-arriving::after {
         height: 42px;
     }
     .clay-header.is-scrolled .edu-brand-logo-img {
-        height: 34px;
+        transform: scale(0.84);
     }
 }
 

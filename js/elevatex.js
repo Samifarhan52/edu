@@ -511,7 +511,7 @@
         config: ELEVATEX_CONFIG,
 
         init: function () {
-            injectElavateXStyles();
+            // Defer heavy modal styles until user opens the ElavateX popup
         },
 
         openModal: function () {
