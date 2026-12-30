@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" media="print" onload="this.media='all'"/>
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/></noscript>
     <link rel="stylesheet" href="css/edconsultants.css?v=8.3"/>
-    <link rel="stylesheet" href="css/claymorphism.css?v=8.8"/>
+    <link rel="stylesheet" href="css/claymorphism.css?v=9.0"/>
     <script>try{var h=document.documentElement;if(sessionStorage.getItem('edu_tx_nav')){h.classList.add('edu-tx-arriving');}else if(!sessionStorage.getItem('edu_entry_played')||location.search.indexOf('intro=1')!==-1){h.classList.add('edu-entry-active');}setTimeout(function(){h.classList.remove('edu-entry-active','edu-tx-arriving');},1400);}catch(e){}</script>
 </head>
 
@@ -240,8 +240,14 @@
             </div>
 
             <div class="edu-journey-flow-wrap">
+                <div class="edu-journey-mobile-tabs d-md-none" id="journeyMobileTabs" role="tablist" aria-label="Growth Journey Steps">
+                    <button type="button" class="edu-journey-pill-tab is-active" data-step="0">01 Leads</button>
+                    <button type="button" class="edu-journey-pill-tab" data-step="1">02 Data</button>
+                    <button type="button" class="edu-journey-pill-tab" data-step="2">03 Marketing</button>
+                    <button type="button" class="edu-journey-pill-tab" data-step="3">04 Support</button>
+                </div>
                 <div class="edu-journey-track-line"></div>
-                <div class="row g-4">
+                <div class="row g-4 edu-journey-carousel-row" id="journeyCarouselRow">
                     <!-- Step 1: Admission Leads -->
                     <div class="col-lg-3 col-sm-6">
                         <a href="#sampleDataPreview" class="text-decoration-none d-block h-100">
@@ -323,7 +329,7 @@
                             Purchase data segmented by <strong>Year (2018 – Till Date), Board, State, District, Pin Code, Subject &amp; School</strong>. Every Excel sheet contains all 19 verified student &amp; parent columns:
                         </p>
                     </div>
-                    <div class="col-lg-5 d-grid d-sm-flex flex-wrap gap-2 justify-content-lg-end" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="col-lg-5 d-grid d-sm-flex flex-wrap gap-2 justify-content-lg-end edu-sample-actions" style="grid-template-columns: repeat(2, 1fr);">
                         <button type="button" onclick="window.EduDatabases.downloadSampleExcel('all-india-cbse-12th')" class="btn-clay btn-clay-gold py-2 px-3 px-md-4 fs-12 fs-md-13 justify-content-center">
                             <i class="fa-solid fa-download"></i> Download Sample
                         </button>
@@ -404,44 +410,44 @@
                 <p class="text-muted">PAN India &amp; Abroad data available — reach students, parents, schools, colleges &amp; institutions across all 28 States &amp; 8 Union Territories.</p>
             </div>
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="clay-card clay-hover-shift p-4 h-100">
-                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white" style="background:linear-gradient(135deg,#5b21b6,#7c3aed);"><i class="fa-solid fa-graduation-cap fs-4"></i></div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="clay-card clay-hover-shift p-4 h-100 edu-network-card">
+                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white edu-network-icon" style="background:linear-gradient(135deg,#5b21b6,#7c3aed);"><i class="fa-solid fa-graduation-cap fs-4"></i></div>
                         <h5 class="fw-bold">Students &amp; Parents</h5>
                         <p class="text-muted fs-14 mb-0">Class 10, 11, 12, UG, PG &amp; Final Year pass-out student &amp; parent records.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="clay-card clay-hover-shift p-4 h-100">
-                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white" style="background:linear-gradient(135deg,#db2777,#ec4899);"><i class="fa-solid fa-school fs-4"></i></div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="clay-card clay-hover-shift p-4 h-100 edu-network-card">
+                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white edu-network-icon" style="background:linear-gradient(135deg,#db2777,#ec4899);"><i class="fa-solid fa-school fs-4"></i></div>
                         <h5 class="fw-bold">Schools &amp; Colleges (All Boards)</h5>
                         <p class="text-muted fs-14 mb-0">CBSE, ICSE, State Boards, IB, IGCSE (IG), NIOS &amp; all major boards.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="clay-card clay-hover-shift p-4 h-100">
-                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-dark" style="background:linear-gradient(135deg,#fde047,#f59e0b);"><i class="fa-solid fa-user-tie fs-4"></i></div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="clay-card clay-hover-shift p-4 h-100 edu-network-card">
+                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-dark edu-network-icon" style="background:linear-gradient(135deg,#fde047,#f59e0b);"><i class="fa-solid fa-user-tie fs-4"></i></div>
                         <h5 class="fw-bold">Education Professionals</h5>
                         <p class="text-muted fs-14 mb-0">Principals, Directors, Teachers, Mentors &amp; Admission Counsellors.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="clay-card clay-hover-shift p-4 h-100">
-                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fa-solid fa-building fs-4"></i></div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="clay-card clay-hover-shift p-4 h-100 edu-network-card">
+                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white edu-network-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fa-solid fa-building fs-4"></i></div>
                         <h5 class="fw-bold">Education Businesses</h5>
                         <p class="text-muted fs-14 mb-0">Consultants, Coaching Centres, Training &amp; Skill Institutes.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="clay-card clay-hover-shift p-4 h-100">
-                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white" style="background:linear-gradient(135deg,#2563eb,#38bdf8);"><i class="fa-solid fa-location-dot fs-4"></i></div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="clay-card clay-hover-shift p-4 h-100 edu-network-card">
+                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white edu-network-icon" style="background:linear-gradient(135deg,#2563eb,#38bdf8);"><i class="fa-solid fa-location-dot fs-4"></i></div>
                         <h5 class="fw-bold">PAN India &amp; Abroad Coverage</h5>
                         <p class="text-muted fs-14 mb-0">Granular data across all 28 States, 8 Union Territories &amp; Abroad study hubs by City, District, PIN Code &amp; Board.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="clay-card clay-hover-shift p-4 h-100">
-                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white" style="background:linear-gradient(135deg,#ea580c,#fb5421);"><i class="fa-solid fa-layer-group fs-4"></i></div>
+                <div class="col-6 col-md-6 col-lg-4">
+                    <div class="clay-card clay-hover-shift p-4 h-100 edu-network-card">
+                        <div class="rounded-4 d-inline-flex p-3 mb-3 text-white edu-network-icon" style="background:linear-gradient(135deg,#ea580c,#fb5421);"><i class="fa-solid fa-layer-group fs-4"></i></div>
                         <h5 class="fw-bold">Course &amp; Exam Targeting</h5>
                         <p class="text-muted fs-14 mb-0">Science, Commerce, Arts, Diploma, UG, PG + JEE, NEET, KCET, COMEDK &amp; CUET.</p>
                     </div>
@@ -524,26 +530,30 @@
                                 <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold fs-10">18 Core Deliverables Included</span>
                             </div>
 
-                            <div class="row g-2">
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Qualified student leads by criteria</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Centralised student data portal</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Digital marketing strategy support</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Access to <strong>HelloBotz Dashboard</strong></span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Enquiry &amp; admission CRM</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Lifecycle &amp; follow-up tracking</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>WhatsApp Business automation</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Instagram &amp; Facebook automation</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Omnichannel team inbox</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Campaign communication flows</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>AI chatbot &amp; instant replies</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Reports &amp; performance insights</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Team access &amp; role workflows</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Integration &amp; onboarding help</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Brand verification &amp; Meta setup</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Two live training sessions</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Poster &amp; ad template creation</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Auto lead capture + Sheets sync</span></div></div>
+                            <div class="row g-2" id="pricingIncludedGrid">
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Qualified student leads by criteria</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Centralised student data portal</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Digital marketing strategy support</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Access to <strong>HelloBotz Dashboard</strong></span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Enquiry &amp; admission CRM</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Lifecycle &amp; follow-up tracking</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>WhatsApp Business automation</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Instagram &amp; Facebook automation</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Omnichannel team inbox</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Campaign communication flows</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>AI chatbot &amp; instant replies</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Reports &amp; performance insights</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Team access &amp; role workflows</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Integration &amp; onboarding help</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Brand verification &amp; Meta setup</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Two live training sessions</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Poster &amp; ad template creation</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6 edu-pricing-extra-item"><div class="edu-pricing-check-item"><i class="fa-solid fa-circle-check"></i><span>Auto lead capture + Sheets sync</span></div></div>
                             </div>
+                            <button type="button" class="edu-mobile-pricing-toggle d-md-none" aria-expanded="false"
+                                onclick="(function(btn){var g=document.getElementById('pricingIncludedGrid');var open=g.classList.toggle('is-expanded-mobile');btn.setAttribute('aria-expanded',open);btn.innerHTML=open?'Show fewer deliverables <i class=&quot;fa-solid fa-chevron-up&quot;></i>':'View all 18 deliverables (12 more) <i class=&quot;fa-solid fa-chevron-down&quot;></i>';})(this);">
+                                View all 18 deliverables (12 more) <i class="fa-solid fa-chevron-down"></i>
+                            </button>
                         </div>
 
                         <!-- EXCLUDED / OPTIONAL SERVICES PROVIDED BY ELAVATEX -->
@@ -556,12 +566,12 @@
                             </div>
 
                             <div class="row g-2 mb-2">
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Meta Ads Management</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Google Ads Management</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Campaign Mgmt <strong class="text-primary">(₹7,500/mo)</strong></span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Complete Digital Marketing</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Website &amp; App Development</span></div></div>
-                                <div class="col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>SEO &amp; GEO</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Meta Ads Management</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Google Ads Management</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Campaign Mgmt <strong class="text-primary">(₹7,500/mo)</strong></span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Complete Digital Marketing</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>Website &amp; App Development</span></div></div>
+                                <div class="col-6 col-xl-4 col-md-6"><div class="edu-pricing-excluded-item"><i class="fa-solid fa-circle-plus"></i><span>SEO &amp; GEO</span></div></div>
                             </div>
 
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-1 border-top" style="border-color: rgba(234,88,12,0.16) !important;">
@@ -1039,6 +1049,37 @@
                         if (photoCard) photoCard.style.transform = '';
                     });
                 }
+            }
+
+            // Mobile Journey Snap-Carousel Pill Sync
+            const journeyRow = document.getElementById('journeyCarouselRow');
+            const journeyTabs = document.getElementById('journeyMobileTabs');
+            if (journeyRow && journeyTabs) {
+                const cards = Array.from(journeyRow.children);
+                const pills = Array.from(journeyTabs.querySelectorAll('.edu-journey-pill-tab'));
+                journeyTabs.addEventListener('click', (e) => {
+                    const pill = e.target.closest('.edu-journey-pill-tab');
+                    if (!pill) return;
+                    const idx = Number(pill.dataset.step || 0);
+                    if (cards[idx]) {
+                        journeyRow.scrollTo({ left: cards[idx].offsetLeft - 4, behavior: 'smooth' });
+                    }
+                    pills.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+                });
+                let scrollTick = null;
+                journeyRow.addEventListener('scroll', () => {
+                    if (scrollTick) return;
+                    scrollTick = requestAnimationFrame(() => {
+                        scrollTick = null;
+                        let bestIdx = 0;
+                        let bestDist = Infinity;
+                        cards.forEach((c, i) => {
+                            const d = Math.abs((c.offsetLeft - journeyRow.scrollLeft));
+                            if (d < bestDist) { bestDist = d; bestIdx = i; }
+                        });
+                        pills.forEach((p, i) => p.classList.toggle('is-active', i === bestIdx));
+                    });
+                }, { passive: true });
             }
         });
     </script>
