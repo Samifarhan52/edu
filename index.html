@@ -675,7 +675,7 @@
                 <div class="col-lg-2 col-6">
                     <h6 class="edu-footer-heading">Solutions</h6>
                     <ul class="footer-minimal-menu">
-                        <li><a href="assets/Admission-Leads-Proposal-2027.pdf" download="Admission Leads Proposal 2027.pdf">Partner Brochure</a></li>
+                        <li><a href="assets/The-Edu-Consultant-Proposal.pdf" download="The Edu Consultant Proposal.pdf">Partner Brochure</a></li>
                         <li><a href="https://app.hellobotz.com/auth/login" target="_blank" rel="noopener noreferrer">Get Verified</a></li>
                         <li><a href="https://www.elavatex.com/contact" target="_blank" rel="noopener noreferrer">Custom Marketing</a></li>
                         <li><a href="https://wa.me/918050854449" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li>
@@ -746,22 +746,22 @@
     <script defer src="js/transitions.js?v=7.7"></script>
 
     <script>
-        // Partner Brochure Download (Admission Leads Proposal 2027) + Redirect to Form Landing Page
+        // Partner Brochure Download (The Edu Consultant Proposal) + Redirect to Form Landing Page
         window.downloadPartnerBrochureAndRedirect = function () {
             const link = document.createElement('a');
-            link.href = 'assets/Admission-Leads-Proposal-2027.pdf';
-            link.download = 'Admission Leads Proposal 2027.pdf';
+            link.href = 'assets/The-Edu-Consultant-Proposal.pdf';
+            link.download = 'The Edu Consultant Proposal.pdf';
             document.body.appendChild(link);
             link.click();
             link.remove();
 
             if (window.EduCMS && typeof window.EduCMS.showToast === 'function') {
-                window.EduCMS.showToast('Admission Leads Proposal 2027 downloaded! Opening enquiry form...', 'success');
+                window.EduCMS.showToast('The Edu Consultant Proposal downloaded! Opening enquiry form...', 'success');
             }
 
             setTimeout(() => {
                 window.location.href = 'https://hellobotz.in/form/';
-            }, 900);
+            }, 1200);
         };
 
         document.addEventListener('DOMContentLoaded', () => {
