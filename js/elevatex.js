@@ -351,14 +351,23 @@
                 resize: none !important;
             }
             select.elevatex-input {
+                display: inline-block !important;
+                width: 100% !important;
                 appearance: none !important;
                 -webkit-appearance: none !important;
-                padding-right: 34px !important;
+                padding: 0 36px 0 12px !important;
+                line-height: 40px !important;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2394a3b8'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") !important;
                 background-repeat: no-repeat !important;
                 background-position: right 10px center !important;
                 background-size: 16px 16px !important;
                 cursor: pointer !important;
+            }
+            select.elevatex-input::-ms-expand {
+                display: none !important;
+            }
+            select.elevatex-input::picker-icon {
+                display: none !important;
             }
             select.elevatex-input:has(option[value=""]:checked) {
                 color: #64748b !important;
@@ -423,6 +432,9 @@
                 .elevatex-input {
                     height: 46px !important;
                     font-size: 16px !important;
+                }
+                select.elevatex-input {
+                    line-height: 44px !important;
                 }
                 .btn-elevatex-submit {
                     width: 100% !important;
