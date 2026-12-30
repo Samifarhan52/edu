@@ -828,15 +828,15 @@
             const waMsg = [
                 'Hello *ElavateX* Team,',
                 '',
-                '🚀 *NEW PROJECT INQUIRY*',
-                '━━━━━━━━━━━━━━━━━━━━━━━━',
-                `👤 *Client / Name:* ${name}`,
-                `📱 *WhatsApp / Phone:* ${phone}`,
-                `✉️ *Email:* ${email || 'Not provided'}`,
-                `🎯 *Requirement:* ${type}`,
-                `📝 *Project Scope:* ${notes || 'Requesting custom website / application quote.'}`,
-                '━━━━━━━━━━━━━━━━━━━━━━━━',
-                '_Sent via TheEduConsultant.in · Engineered by ElavateX_'
+                '*NEW PROJECT INQUIRY*',
+                '--------------------',
+                `- *Client / Name:* ${name}`,
+                `- *WhatsApp / Phone:* ${phone}`,
+                `- *Email:* ${email || 'Not provided'}`,
+                `- *Requirement:* ${type}`,
+                `- *Project Scope:* ${notes || 'Requesting custom website / application quote.'}`,
+                '--------------------',
+                '_Sent via TheEduConsultant.in - Engineered by ElavateX_'
             ].join('\n');
 
             const waUrl = `https://wa.me/${ELEVATEX_CONFIG.whatsappInternational}?text=${encodeURIComponent(waMsg)}`;

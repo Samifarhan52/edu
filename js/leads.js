@@ -401,13 +401,15 @@
 
         getWhatsAppUrl: function (lead) {
             const lines = [
-                `*New Student Inquiry - The Edu Consultant*`,
-                `👤 *Name:* ${lead.name || 'Student'}`,
-                `📞 *Phone:* ${lead.phone || 'N/A'}`,
-                `✉️ *Email:* ${lead.email || 'N/A'}`,
-                `🎯 *Program / Country:* ${lead.destination || 'Study Abroad Counseling'}`,
-                `💬 *Query:* ${lead.message || 'I would like to speak with a senior admissions counselor.'}`,
-                `\n_Sent via The Edu Consultant Portal (${lead.source || 'Website'})_`
+                '*NEW STUDENT INQUIRY - THE EDU CONSULTANT*',
+                '--------------------',
+                `- *Name:* ${lead.name || 'Student'}`,
+                `- *Phone:* ${lead.phone || 'N/A'}`,
+                `- *Email:* ${lead.email || 'N/A'}`,
+                `- *Program / Target:* ${lead.destination || 'Study Abroad Counseling'}`,
+                `- *Query:* ${lead.message || 'I would like to speak with a senior admissions counselor.'}`,
+                '--------------------',
+                `_Sent via The Edu Consultant Portal (${lead.source || 'Website'})_`
             ];
             const msg = encodeURIComponent(lines.join('\n'));
             return `https://wa.me/${CONFIG.whatsappInternational}?text=${msg}`;
@@ -596,26 +598,26 @@ Message: ${lead.message}`, 'color: #000064; font-weight: bold;', 'color: #333;')
             const rescheduleUrl = `${CONFIG.baseUrl}/admin-dashboard.html?action=reschedule_meeting&id=${newMeeting.id}`;
 
             const waTextLines = [
-                `🗓️ *NEW MEETING SCHEDULE REQUEST*`,
-                `*The Edu Consultant - Senior Advisory Booking*`,
-                `----------------------------------------`,
-                `📌 *Booking ID:* ${newMeeting.id}`,
-                `👤 *Student Name:* ${newMeeting.name}`,
-                `📞 *Phone:* ${newMeeting.phone}`,
-                `✉️ *Email:* ${newMeeting.email}`,
-                `📅 *Preferred Date:* ${newMeeting.date}`,
-                `⏰ *Preferred Time Slot:* ${newMeeting.time}`,
-                `📍 *Consultation Mode:* ${newMeeting.mode}`,
-                `🎯 *Target Destination:* ${newMeeting.destination}`,
-                `📝 *Agenda / Notes:* ${newMeeting.notes || 'General admissions counseling'}`,
-                `----------------------------------------`,
-                `👉 *CLICK TO CONFIRM MEETING:*`,
+                '*NEW MEETING SCHEDULE REQUEST*',
+                '*The Edu Consultant - Senior Advisory Booking*',
+                '--------------------',
+                `- *Booking ID:* ${newMeeting.id}`,
+                `- *Student Name:* ${newMeeting.name}`,
+                `- *Phone:* ${newMeeting.phone}`,
+                `- *Email:* ${newMeeting.email}`,
+                `- *Preferred Date:* ${newMeeting.date}`,
+                `- *Preferred Time Slot:* ${newMeeting.time}`,
+                `- *Consultation Mode:* ${newMeeting.mode}`,
+                `- *Target Destination:* ${newMeeting.destination}`,
+                `- *Agenda / Notes:* ${newMeeting.notes || 'General admissions counseling'}`,
+                '--------------------',
+                '*CONFIRM MEETING:*',
                 `${confirmUrl}`,
-                ``,
-                `👉 *CLICK TO RE-SCHEDULE MEETING:*`,
+                '',
+                '*RE-SCHEDULE MEETING:*',
                 `${rescheduleUrl}`,
-                `----------------------------------------`,
-                `_Auto-generated from The Edu Consultant Portal_`
+                '--------------------',
+                '_Auto-generated from The Edu Consultant Portal_'
             ];
 
             const waEncoded = encodeURIComponent(waTextLines.join('\n'));
