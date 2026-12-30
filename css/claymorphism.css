@@ -1136,23 +1136,23 @@ html.edu-tx-arriving::after {
 .edu-journey-step-card::after {
     content: "";
     position: absolute;
-    inset: -3px;
-    border-radius: 30px;
-    padding: 3px;
+    inset: -2px;
+    border-radius: 28px;
+    padding: 2.5px;
     background: linear-gradient(125deg, #7c3aed, #f5dc3c, #fb5421, #10b981, #7c3aed);
-    background-size: 300% 300%;
+    background-size: 220% 220%;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
+    z-index: 1;
     pointer-events: none;
-    transition: opacity 0.35s ease;
-    animation: clayColorShift 4s linear infinite;
+    transition: opacity 0.28s ease;
 }
 
 .edu-journey-step-card:hover {
-    transform: translateY(-10px) scale(1.025);
-    box-shadow: 0 32px 60px -14px rgba(91, 33, 182, 0.25),
+    transform: translateY(-6px);
+    box-shadow: 0 28px 52px -14px rgba(91, 33, 182, 0.22),
                 inset 0 8px 16px rgba(255, 255, 255, 0.98);
 }
 
@@ -1165,6 +1165,7 @@ html.edu-tx-arriving::after {
     top: -13px;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 4;
     background: linear-gradient(135deg, #fde047, #f59e0b);
     color: #2e026d;
     font-size: 11px;
