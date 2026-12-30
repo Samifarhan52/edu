@@ -572,6 +572,18 @@
             }
         },
 
+        toggleOtherField: function (selectEl) {
+            const wrap = document.getElementById('exProjectOtherWrap');
+            const input = document.getElementById('exProjectOther');
+            if (!wrap) return;
+            const show = selectEl && selectEl.value === 'Custom Software / Other';
+            wrap.style.display = show ? 'block' : 'none';
+            if (input) {
+                input.required = show;
+                if (!show) input.value = '';
+            }
+        },
+
         renderModal: function () {
             let existing = document.getElementById('elevatexDevModal');
             if (existing) existing.remove();
@@ -663,7 +675,7 @@
                                         <input type="email" id="exClientEmail" class="form-control elevatex-input" placeholder="Email Address (Optional)"/>
                                     </div>
                                     <div class="col-md-6">
-                                        <select id="exProjectType" class="form-select elevatex-input" required>
+                                        <select id="exProjectType" class="form-select elevatex-input" onchange="window.EduElavateX.toggleOtherField(this);" required>
                                             <option value="" selected>Select Requirement *</option>
                                             <option value="New Website Development">New Website Development</option>
                                             <option value="Mobile App (iOS / Android)">Mobile App (iOS / Android)</option>
@@ -673,6 +685,9 @@
                                             <option value="Custom Software / Other">Custom Software / Other</option>
                                         </select>
                                     </div>
+                                </div>
+                                <div class="mb-2" id="exProjectOtherWrap" style="display:none;">
+                                    <input type="text" id="exProjectOther" class="form-control elevatex-input" placeholder="Specify your custom requirement *" maxlength="160"/>
                                 </div>
                                 <div class="mb-2">
                                     <textarea id="exProjectNotes" class="form-control elevatex-input" rows="2" placeholder="Briefly describe your project or timeline..."></textarea>
@@ -716,7 +731,15 @@
             const name = nameEl ? nameEl.value.trim() : '';
             const phone = phoneEl ? phoneEl.value.trim() : '';
             const email = emailEl ? emailEl.value.trim() : '';
-            const type = typeEl ? typeEl.value : 'General Development';
+            const rawType = typeEl ? typeEl.value : 'General Development';
+            const otherEl = document.getElementById('exProjectOther');
+            const otherVal = otherEl ? otherEl.value.trim() : '';
+            if (rawType === 'Custom Software / Other' && !otherVal) {
+                alert('Please specify your custom project requirement.');
+                if (otherEl) otherEl.focus();
+                return;
+            }
+            const type = (rawType === 'Custom Software / Other' && otherVal) ? `Custom Software / Other (${otherVal})` : rawType;
             const notes = notesEl ? notesEl.value.trim() : '';
 
             if (!name || !phone) {

@@ -523,6 +523,20 @@
         .field.is-error .err-text {
             display: block;
         }
+        .other-wrap {
+            display: none;
+        }
+        .other-wrap.is-visible {
+            display: flex;
+            animation: eduOtherReveal 0.2s ease;
+        }
+        .other-wrap-mt {
+            margin-top: 12px;
+        }
+        @keyframes eduOtherReveal {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* Multi-Select Dropdown */
         .multi-select {
@@ -1101,6 +1115,12 @@
                             <label class="field-label" for="City_Location">City / Location</label>
                             <input type="text" id="City_Location" name="City_Location" maxlength="100" placeholder="e.g. Bengaluru" autocomplete="address-level2">
                         </div>
+
+                        <div class="field full other-wrap" id="orgOtherWrap" data-field="Organization_Type_Other">
+                            <label class="field-label" for="Organization_Type_Other">Specify Organization Type <span class="req">*</span></label>
+                            <input type="text" id="Organization_Type_Other" name="Organization_Type_Other" maxlength="120" placeholder="e.g. EdTech Platform / Skill Academy / Educational Trust">
+                            <span class="err-text">Please specify your organization type.</span>
+                        </div>
                     </div>
                 </section>
 
@@ -1135,6 +1155,11 @@
                         </div>
                         <span class="err-text">Please select at least one student data category.</span>
                     </div>
+                    <div class="field other-wrap other-wrap-mt" id="categoriesOtherWrap" data-field="Custom_Categories_Other">
+                        <label class="field-label" for="Custom_Categories_Other">Specify Custom Data Requirements <span class="req">*</span></label>
+                        <input type="text" id="Custom_Categories_Other" name="Custom_Categories_Other" maxlength="200" placeholder="e.g. Diploma, Nursing, Allied Health, International Schools...">
+                        <span class="err-text">Please describe your custom student data requirements.</span>
+                    </div>
                 </section>
 
                 <!-- Section 3: Contact Details -->
@@ -1163,6 +1188,12 @@
                                 <option value="Other">Other</option>
                             </select>
                             <span class="err-text">Please select your designation.</span>
+                        </div>
+
+                        <div class="field full other-wrap" id="designationOtherWrap" data-field="Designation_Other">
+                            <label class="field-label" for="Designation_Other">Specify Designation <span class="req">*</span></label>
+                            <input type="text" id="Designation_Other" name="Designation_Other" maxlength="100" placeholder="e.g. Managing Trustee / VP Admissions / Academic Coordinator">
+                            <span class="err-text">Please specify your designation.</span>
                         </div>
 
                         <div class="field" data-field="phone">
@@ -1346,6 +1377,29 @@
                 return categoryCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
             }
 
+            const orgSelect = document.getElementById('Organization_Type');
+            const orgOtherWrap = document.getElementById('orgOtherWrap');
+            const orgOtherInput = document.getElementById('Organization_Type_Other');
+            const categoriesOtherWrap = document.getElementById('categoriesOtherWrap');
+            const categoriesOtherInput = document.getElementById('Custom_Categories_Other');
+            const designationSelect = document.getElementById('Designation');
+            const designationOtherWrap = document.getElementById('designationOtherWrap');
+            const designationOtherInput = document.getElementById('Designation_Other');
+
+            function syncConditionalOtherFields() {
+                const showOrgOther = orgSelect.value === 'Other';
+                orgOtherWrap.classList.toggle('is-visible', showOrgOther);
+                if (!showOrgOther) clearError('Organization_Type_Other');
+
+                const showCatOther = getSelectedCategories().includes('Other / Custom Requirements');
+                categoriesOtherWrap.classList.toggle('is-visible', showCatOther);
+                if (!showCatOther) clearError('Custom_Categories_Other');
+
+                const showDesigOther = designationSelect.value === 'Other';
+                designationOtherWrap.classList.toggle('is-visible', showDesigOther);
+                if (!showDesigOther) clearError('Designation_Other');
+            }
+
             function syncCategoryLabel() {
                 const selected = getSelectedCategories();
                 if (selected.length === 0) {
@@ -1361,6 +1415,7 @@
                 if (selected.length > 0) {
                     clearError('categories');
                 }
+                syncConditionalOtherFields();
                 updateProgress();
             }
 
@@ -1425,7 +1480,7 @@
                 updateProgress();
             });
 
-            ['company', 'Organization_Type', 'City_Location', 'name', 'Designation', 'email', 'Free_Demo', 'Preferred_Time'].forEach(id => {
+            ['company', 'Organization_Type', 'Organization_Type_Other', 'City_Location', 'Custom_Categories_Other', 'name', 'Designation', 'Designation_Other', 'email', 'Free_Demo', 'Preferred_Time'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 el.addEventListener('input', () => {
@@ -1434,6 +1489,7 @@
                 });
                 el.addEventListener('change', () => {
                     clearError(id);
+                    syncConditionalOtherFields();
                     updateProgress();
                 });
             });
@@ -1466,9 +1522,12 @@
 
                 const v1 = mark('company', companyEl.value.trim().length > 0, companyEl);
                 const v2 = mark('Organization_Type', orgEl.value.trim().length > 0, orgEl);
+                const v2b = orgEl.value === 'Other' ? mark('Organization_Type_Other', orgOtherInput.value.trim().length > 0, orgOtherInput) : true;
                 const v3 = mark('categories', getSelectedCategories().length > 0, multiTrigger);
+                const v3b = getSelectedCategories().includes('Other / Custom Requirements') ? mark('Custom_Categories_Other', categoriesOtherInput.value.trim().length > 0, categoriesOtherInput) : true;
                 const v4 = mark('name', nameEl.value.trim().length > 0, nameEl);
                 const v5 = mark('Designation', desigEl.value.trim().length > 0, desigEl);
+                const v5b = desigEl.value === 'Other' ? mark('Designation_Other', designationOtherInput.value.trim().length > 0, designationOtherInput) : true;
                 const v6 = mark('phone', /^\d{10}$/.test(phoneInput.value.trim()), phoneInput);
                 const v7 = mark('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()), emailEl);
                 const v8 = mark('Free_Demo', demoEl.value.trim().length > 0, demoEl);
@@ -1481,7 +1540,7 @@
                     return false;
                 }
 
-                return v1 && v2 && v3 && v4 && v5 && v6 && v7 && v8 && v9 && v10;
+                return v1 && v2 && v2b && v3 && v3b && v4 && v5 && v5b && v6 && v7 && v8 && v9 && v10;
             }
 
             async function submitLeadPayloads(data) {
@@ -1543,13 +1602,24 @@
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span>Submitting Enquiry...</span>';
 
+                const rawOrg = orgSelect.value.trim();
+                const orgOther = orgOtherInput.value.trim();
+                const rawCats = getSelectedCategories();
+                const catOther = categoriesOtherInput.value.trim();
+                const rawDesig = designationSelect.value.trim();
+                const desigOther = designationOtherInput.value.trim();
+
+                const orgDisplay = rawOrg === 'Other' && orgOther ? `Other (${orgOther})` : rawOrg;
+                const desigDisplay = rawDesig === 'Other' && desigOther ? `Other (${desigOther})` : rawDesig;
+                const categoriesFormatted = rawCats.map(c => (c === 'Other / Custom Requirements' && catOther ? `Other (${catOther})` : c));
+
                 const data = {
                     company: document.getElementById('company').value.trim(),
-                    organizationType: document.getElementById('Organization_Type').value.trim(),
+                    organizationType: orgDisplay,
                     city: document.getElementById('City_Location').value.trim(),
-                    categories: getSelectedCategories(),
+                    categories: categoriesFormatted,
                     name: document.getElementById('name').value.trim(),
-                    designation: document.getElementById('Designation').value.trim(),
+                    designation: desigDisplay,
                     phone: phoneInput.value.trim(),
                     email: document.getElementById('email').value.trim(),
                     freeDemo: document.getElementById('Free_Demo').value.trim(),
@@ -1581,16 +1651,26 @@
                 let waUrl = '';
                 if (data.whatsappOptIn) {
                     const waText = [
-                        'Hello The Edu Consultant® Team,',
-                        `Institution: ${data.company} (${data.organizationType})`,
-                        data.city ? `City: ${data.city}` : null,
-                        `Categories: ${data.categories.join(', ')}`,
-                        `Contact: ${data.name} (${data.designation})`,
-                        `Phone: +91 ${data.phone}`,
-                        `Email: ${data.email}`,
-                        `Request: ${data.freeDemo}`,
-                        `Preferred Slot: ${data.date} at ${data.time}`
-                    ].filter(Boolean).join('\n');
+                        'Hello *The Edu Consultant®* Team,',
+                        'Please find our student data & partnership enquiry details below:',
+                        '',
+                        '📌 *NEW ADMISSION ENQUIRY*',
+                        '━━━━━━━━━━━━━━━━━━━━━━━━',
+                        `🏢 *Institution:* ${data.company}`,
+                        `🏛️ *Organization Type:* ${data.organizationType}`,
+                        `📍 *City / Location:* ${data.city || 'Not specified'}`,
+                        `📊 *Student Data Required:* ${data.categories.join(', ')}`,
+                        '',
+                        `👤 *Contact Person:* ${data.name}`,
+                        `💼 *Designation:* ${data.designation}`,
+                        `📱 *WhatsApp / Mobile:* +91 ${data.phone}`,
+                        `✉️ *Official Email:* ${data.email}`,
+                        '',
+                        `🎯 *Proceed Option:* ${data.freeDemo}`,
+                        `📅 *Consultation Slot:* ${data.date} at ${data.time}`,
+                        '━━━━━━━━━━━━━━━━━━━━━━━━',
+                        '_Sent via TheEduConsultant.in Official Enquiry Form_'
+                    ].join('\n');
 
                     waUrl = `https://wa.me/918050854449?text=${encodeURIComponent(waText)}`;
                     waConfirmLink.href = waUrl;
