@@ -1454,16 +1454,64 @@ html.edu-tx-arriving::after {
 }
 
 /* ==========================================================================
-   Original Clean Claymorphic Dynamic Hero (Zero Clutter / Zero Copied Shapes)
+   Original Clean Claymorphic Dynamic Hero + Dual Layered S-Curve Ribbon
    ========================================================================== */
 .edu-hero-clay {
+    --hero-mx: 76%;
+    --hero-my: 46%;
     position: relative;
-    background: radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.10) 0%, transparent 45%),
-                radial-gradient(circle at 12% 85%, rgba(245, 220, 60, 0.14) 0%, transparent 42%),
-                linear-gradient(165deg, #f8f6ff 0%, #ffffff 55%, #f5f1ff 100%);
+    background: linear-gradient(165deg, #ffffff 0%, #faf8ff 65%, #f5f1ff 100%);
     padding: 56px 0 64px;
     overflow: hidden;
-    border-bottom: 1.5px solid rgba(124, 58, 237, 0.08);
+    border-bottom: 1.5px solid rgba(124, 58, 237, 0.12);
+}
+
+.edu-hero-ribbon-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.edu-hero-ribbon-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.edu-hero-orbital-rings {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    width: 480px;
+    height: 480px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.edu-hero-ribbon-sheen {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--hero-mx) var(--hero-my), rgba(253, 224, 71, 0.16), transparent 68%);
+    pointer-events: none;
+}
+
+@media (max-width: 991px) {
+    .edu-hero-orbital-rings {
+        width: 300px;
+        height: 300px;
+        top: auto;
+        bottom: -24px;
+        right: -50px;
+        transform: none;
+        opacity: 0.72;
+    }
+    .edu-hero-ribbon-sheen {
+        display: none;
+    }
 }
 
 .edu-hero-eyebrow {

@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" media="print" onload="this.media='all'"/>
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/></noscript>
     <link rel="stylesheet" href="css/edconsultants.css?v=8.3"/>
-    <link rel="stylesheet" href="css/claymorphism.css?v=8.3"/>
+    <link rel="stylesheet" href="css/claymorphism.css?v=8.8"/>
     <script>try{var h=document.documentElement;if(sessionStorage.getItem('edu_tx_nav')){h.classList.add('edu-tx-arriving');}else if(!sessionStorage.getItem('edu_entry_played')||location.search.indexOf('intro=1')!==-1){h.classList.add('edu-entry-active');}setTimeout(function(){h.classList.remove('edu-entry-active','edu-tx-arriving');},1400);}catch(e){}</script>
 </head>
 
@@ -107,7 +107,46 @@
          Single-line flipping message: Schools / Universities / Coaching Centres / Consultants
          Buttons: Download Partner Brochure (downloads PDF -> form landing page) + Submit Enquiry
          ========================================================================= -->
-    <section class="edu-hero-clay">
+    <section class="edu-hero-clay" id="eduHeroSection">
+        <!-- Dual Layered S-Curve Architectural Ribbon Backdrop (Option 2) -->
+        <div class="edu-hero-ribbon-backdrop" aria-hidden="true">
+            <svg class="edu-hero-ribbon-svg d-none d-lg-block" viewBox="0 0 1440 760" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="heroCurveGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fde047" stop-opacity="0.92"/>
+                        <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.72"/>
+                        <stop offset="100%" stop-color="#fb7185" stop-opacity="0.58"/>
+                    </linearGradient>
+                    <linearGradient id="heroCurveViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2e026d"/>
+                        <stop offset="52%" stop-color="#4c1d95"/>
+                        <stop offset="100%" stop-color="#6d28d9"/>
+                    </linearGradient>
+                </defs>
+                <path d="M685,0 C820,245 535,495 660,760 L1440,760 L1440,0 Z" fill="url(#heroCurveGold)"/>
+                <path d="M726,0 C862,250 578,500 704,760 L1440,760 L1440,0 Z" fill="url(#heroCurveViolet)"/>
+            </svg>
+            <svg class="edu-hero-ribbon-svg d-lg-none" viewBox="0 0 430 820" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="heroCurveGoldMob" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fde047" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#fb7185" stop-opacity="0.58"/>
+                    </linearGradient>
+                    <linearGradient id="heroCurveVioletMob" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2e026d"/>
+                        <stop offset="55%" stop-color="#4c1d95"/>
+                        <stop offset="100%" stop-color="#6d28d9"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0,452 C145,412 285,495 430,432 L430,820 L0,820 Z" fill="url(#heroCurveGoldMob)"/>
+                <path d="M0,474 C145,434 285,517 430,454 L430,820 L0,820 Z" fill="url(#heroCurveVioletMob)"/>
+            </svg>
+            <svg class="edu-hero-orbital-rings" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="240" cy="240" r="155" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+                <circle cx="240" cy="240" r="222" stroke="rgba(253,224,71,0.24)" stroke-width="1.4" stroke-dasharray="8 8"/>
+            </svg>
+            <div class="edu-hero-ribbon-sheen"></div>
+        </div>
         <div class="container position-relative z-1">
             <div class="row align-items-center g-4 g-lg-5">
                 <!-- Left Column: Clean Dynamic Pitch & Simple Buttons -->
@@ -964,6 +1003,32 @@
                 }
                 document.addEventListener('visibilitychange', syncHeroTimer);
                 syncHeroTimer();
+
+                // Interactive subtle ribbon sheen & card tilt on desktop pointers (60fps rAF)
+                if (heroSection && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+                    const photoCard = heroSection.querySelector('.edu-hero-photo-card');
+                    let rafMove = null;
+                    heroSection.addEventListener('pointermove', (e) => {
+                        if (rafMove) return;
+                        rafMove = requestAnimationFrame(() => {
+                            rafMove = null;
+                            const r = heroSection.getBoundingClientRect();
+                            if (!r.width || !r.height) return;
+                            const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+                            const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+                            heroSection.style.setProperty('--hero-mx', `${(px * 100).toFixed(1)}%`);
+                            heroSection.style.setProperty('--hero-my', `${(py * 100).toFixed(1)}%`);
+                            if (photoCard) {
+                                const rx = ((0.5 - py) * 3.2).toFixed(2);
+                                const ry = ((px - 0.5) * 4.2).toFixed(2);
+                                photoCard.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                            }
+                        });
+                    }, { passive: true });
+                    heroSection.addEventListener('pointerleave', () => {
+                        if (photoCard) photoCard.style.transform = '';
+                    });
+                }
             }
         });
     </script>
