@@ -30,7 +30,7 @@
         </svg>
     `;
 
-    const HELLOBOTZ_FORM_URL = 'https://hellobotz.in/form/';
+    const HELLOBOTZ_FORM_URL = 'https://theeduconsultant.in/enquiry-form.html';
 
     // Exact 19+ Student Data Fields Specified
     const DATABASE_FIELDS = [

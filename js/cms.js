@@ -1334,7 +1334,7 @@ Start internship networking during your second semester. Utilize university care
                     <i class="fa-solid fa-circle-info"></i>
                     <span>About Us</span>
                 </a>
-                <a href="https://hellobotz.in/form/" target="_blank" rel="noopener noreferrer" class="dock-item">
+                <a href="enquiry-form.html" class="dock-item ${isContact ? 'active' : ''}">
                     <i class="fa-solid fa-envelope"></i>
                     <span>Contact</span>
                 </a>
