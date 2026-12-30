@@ -145,9 +145,9 @@ $archive[] = [
 ];
 @file_put_contents($archiveFile, json_encode($archive, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-// 4b. Stream to Google Sheets / Live Excel Webhook
+// 4b. Stream to Google Sheets / Live Excel Webhook (Paused until email settings updated)
 $sheetsWebhookUrl = 'https://script.google.com/macros/s/AKfycbxgUoEMiYVQIPi-LE0rqW2Mho63s1JV6WbbPNnOsGwdgoDDP6VQAYf1ImfulmWRb1bn/exec';
-if (!empty($sheetsWebhookUrl) && function_exists('curl_init')) {
+if (defined('ENABLE_SHEETS_WEBHOOK') && ENABLE_SHEETS_WEBHOOK && !empty($sheetsWebhookUrl) && function_exists('curl_init')) {
     $sheetPayload = json_encode([
         'type' => $type,
         'id' => $recordId,
@@ -178,12 +178,14 @@ if (!empty($sheetsWebhookUrl) && function_exists('curl_init')) {
     @curl_close($ch);
 }
 
-// 5. Send Notification Emails via Hostinger Mail
-$mailSubject = ($type === 'meeting') 
-    ? "New Scheduled Meeting: $name ($date $time)" 
-    : "New Lead Inquiry: $name ($source)";
+// 5. Email Notifications Paused (Re-enable ENABLE_EMAIL_NOTIFICATIONS in api/config.php when new email is ready)
+$emailsDispatched = false;
+if (defined('ENABLE_EMAIL_NOTIFICATIONS') && ENABLE_EMAIL_NOTIFICATIONS) {
+    $mailSubject = ($type === 'meeting') 
+        ? "New Scheduled Meeting: $name ($date $time)" 
+        : "New Lead Inquiry: $name ($source)";
 
-$mailBody = "
+    $mailBody = "
 ==================================================
 THE EDU CONSULTANT - NEW CLIENT INQUIRY
 ==================================================
@@ -204,33 +206,32 @@ $message
 ==================================================
 ";
 
-// Headers for Admin Notification
-$headers = "From: " . NOREPLY_EMAIL . "\r\n";
-$headers .= "Reply-To: " . ($email ?: NOREPLY_EMAIL) . "\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-$headers .= "MIME-Version: 1.0\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    $headers = "From: " . NOREPLY_EMAIL . "\r\n";
+    $headers .= "Reply-To: " . ($email ?: NOREPLY_EMAIL) . "\r\n";
+    $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+    $headers .= "MIME-Version: 1.0\r\n";
+    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-// Send to farazahamad201@gmail.com and enquiry@theeduconsultant.com
-@mail(ADMIN_EMAIL, $mailSubject, $mailBody, $headers);
-@mail(ENQUIRY_EMAIL, $mailSubject, $mailBody, $headers);
+    @mail(ADMIN_EMAIL, $mailSubject, $mailBody, $headers);
+    @mail(ENQUIRY_EMAIL, $mailSubject, $mailBody, $headers);
 
-// Send Auto-Confirmation to Student if valid email provided
-if (!empty($email)) {
-    $studentSubject = "We received your inquiry - The Edu Consultant";
-    $studentBody = "Dear $name,\n\nThank you for reaching out to The Edu Consultant.\n\nWe have received your " . ($type === 'meeting' ? "meeting request for $date at $time" : "admissions inquiry") . ".\nOur senior advisory team will review your requirements and reach out to you directly on WhatsApp ($phone) or via phone shortly.\n\nKey Office Contacts:\nPhone / WhatsApp: +91 9845371459\nDirect Email: farazahamad201@gmail.com / enquiry@theeduconsultant.com\nAddress: Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560025\n\nWarm regards,\nFaraz Ahamed\nFounder & Principal Consultant\nThe Edu Consultant\nhttps://theeduconsultant.com\n";
-    
-    $studentHeaders = "From: " . NOREPLY_EMAIL . "\r\n";
-    $studentHeaders .= "Reply-To: " . ENQUIRY_EMAIL . "\r\n";
-    $studentHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-    $studentHeaders .= "MIME-Version: 1.0\r\n";
-    $studentHeaders .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    
-    @mail($email, $studentSubject, $studentBody, $studentHeaders);
+    if (!empty($email)) {
+        $studentSubject = "We received your inquiry - The Edu Consultant";
+        $studentBody = "Dear $name,\n\nThank you for reaching out to The Edu Consultant.\n\nWe have received your " . ($type === 'meeting' ? "meeting request for $date at $time" : "admissions inquiry") . ".\nOur senior advisory team will review your requirements and reach out to you directly on WhatsApp ($phone) or via phone shortly.\n\nKey Office Contacts:\nPhone / WhatsApp: +91 9845371459\nDirect Email: " . ENQUIRY_EMAIL . "\nAddress: TF-1, Third Floor, Business Point, 137, Richmond Town, Ashok Nagar, Bengaluru, Karnataka 560025\n\nWarm regards,\n" . BRAND_NAME . "\nhttps://theeduconsultant.in\n";
+        
+        $studentHeaders = "From: " . NOREPLY_EMAIL . "\r\n";
+        $studentHeaders .= "Reply-To: " . ENQUIRY_EMAIL . "\r\n";
+        $studentHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+        $studentHeaders .= "MIME-Version: 1.0\r\n";
+        $studentHeaders .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        
+        @mail($email, $studentSubject, $studentBody, $studentHeaders);
+    }
+    $emailsDispatched = true;
 }
 
 // 6. Optional: Forward to Live Google Sheets / Excel Webhook
-if (defined('SHEETS_WEBHOOK_URL') && !empty(SHEETS_WEBHOOK_URL)) {
+if (defined('ENABLE_SHEETS_WEBHOOK') && ENABLE_SHEETS_WEBHOOK && defined('SHEETS_WEBHOOK_URL') && !empty(SHEETS_WEBHOOK_URL)) {
     try {
         $ch = curl_init(SHEETS_WEBHOOK_URL);
         curl_setopt($ch, CURLOPT_POST, 1);
@@ -266,6 +267,6 @@ echo json_encode([
     'id' => $recordId,
     'message' => ($type === 'meeting') ? 'Your meeting request has been submitted successfully.' : 'Your inquiry has been received. Our counselor will contact you shortly.',
     'savedToDatabase' => $savedToDb,
-    'emailsDispatched' => true
+    'emailsDispatched' => $emailsDispatched
 ]);
 ?>

@@ -26,6 +26,7 @@
         emailsStorageKey: 'theeduconsultants_email_logs',
         address: 'Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560025',
         baseUrl: 'https://edu-two-eta.vercel.app',
+        enableSheetsWebhook: false,
         sheetsWebhookUrl: 'https://script.google.com/macros/s/AKfycbxgUoEMiYVQIPi-LE0rqW2Mho63s1JV6WbbPNnOsGwdgoDDP6VQAYf1ImfulmWRb1bn/exec',
         sheetsStorageKey: 'the_edu_sheets_webhook_url'
     };
@@ -164,6 +165,7 @@
         },
 
         streamToGoogleSheets: function (record, type) {
+            if (!CONFIG.enableSheetsWebhook) return;
             const url = this.getSheetsWebhookUrl();
             if (!url) return;
 

@@ -23,6 +23,8 @@ define('DB_CHARSET', 'utf8mb4');
 // ==============================================================================
 // 2. CONTACT, LEADS & NOTIFICATION EMAIL ADDRESSES
 // ==============================================================================
+define('ENABLE_EMAIL_NOTIFICATIONS', false); // Paused until new notification email is configured
+define('ENABLE_SHEETS_WEBHOOK', false);      // Paused until Apps Script email recipient is updated
 define('ADMIN_EMAIL', 'enquiry@theeduconsultant.com');
 define('ENQUIRY_EMAIL', 'enquiry@theeduconsultant.com');
 define('NOREPLY_EMAIL', 'noreply@theeduconsultant.com');

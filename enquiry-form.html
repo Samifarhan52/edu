@@ -1297,6 +1297,7 @@
         (function () {
             'use strict';
 
+            const ENABLE_SHEETS_WEBHOOK = false; // Email/Sheet webhook paused until updated recipient email is configured
             const GOOGLE_SHEETS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxgUoEMiYVQIPi-LE0rqW2Mho63s1JV6WbbPNnOsGwdgoDDP6VQAYf1ImfulmWRb1bn/exec';
             const TIME_SLOTS = [
                 { label: '10:00 AM', minutes: 10 * 60 },
@@ -1571,20 +1572,22 @@
                     body: JSON.stringify(payload)
                 }).catch(() => {});
 
-                try {
-                    if (navigator.sendBeacon) {
-                        const blob = new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=utf-8' });
-                        navigator.sendBeacon(GOOGLE_SHEETS_WEBHOOK, blob);
-                    } else {
-                        fetch(GOOGLE_SHEETS_WEBHOOK, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            keepalive: true,
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify(payload)
-                        }).catch(() => {});
-                    }
-                } catch (e) {}
+                if (ENABLE_SHEETS_WEBHOOK) {
+                    try {
+                        if (navigator.sendBeacon) {
+                            const blob = new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=utf-8' });
+                            navigator.sendBeacon(GOOGLE_SHEETS_WEBHOOK, blob);
+                        } else {
+                            fetch(GOOGLE_SHEETS_WEBHOOK, {
+                                method: 'POST',
+                                mode: 'no-cors',
+                                keepalive: true,
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify(payload)
+                            }).catch(() => {});
+                        }
+                    } catch (e) {}
+                }
 
                 // Wait up to 700ms so PHP dispatch settles before WhatsApp redirect
                 await Promise.race([

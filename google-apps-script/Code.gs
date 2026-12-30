@@ -355,24 +355,27 @@ function doPost(e) {
       sheet.getRange(sheet.getLastRow(), 4).setNumberFormat("@");
     } catch(fmtErr) {}
 
-    // Send instant email alert to admissions
-    try {
-      var emailSubject = "[Live " + (type === 'meeting' ? 'Meeting' : 'Lead') + " Alert] " + (data.name || 'New Student') + " - " + (data.destination || 'Study Abroad');
-      var emailBody = "New " + (type === 'meeting' ? 'consultation meeting booking' : 'lead inquiry') + " has been recorded in your Live Google Sheet!\n\n" +
-                      "Name: " + (data.name || 'N/A') + "\n" +
-                      "Phone: " + (data.phone || 'N/A') + "\n" +
-                      "Email: " + (data.email || 'N/A') + "\n" +
-                      "Destination: " + (data.destination || 'N/A') + "\n" +
-                      (type === 'meeting' ? ("Date/Time: " + (data.preferredDate || data.date || '') + " at " + (data.preferredTime || data.time || '') + "\n") : "") +
-                      "Message / Notes: " + (data.message || data.notes || 'N/A') + "\n" +
-                      "Source: " + (data.source || 'Website') + "\n" +
-                      "Recorded At: " + dateFormatted + "\n\n" +
-                      "Official Lead Desks: enquiry@theeduconsultant.com & farazahamad201@gmail.com\n" +
-                      "Hotline: +91 9845371459\n" +
-                      "Agency Support: ElavateX (Farhan: +91 7676808068)\n";
-      
-      MailApp.sendEmail("enquiry@theeduconsultant.com, farazahamad201@gmail.com", emailSubject, emailBody);
-    } catch (mailErr) {}
+    // Instant email alerts paused until new recipient email is configured
+    var ENABLE_EMAIL_ALERTS = false;
+    if (ENABLE_EMAIL_ALERTS) {
+      try {
+        var emailSubject = "[Live " + (type === 'meeting' ? 'Meeting' : 'Lead') + " Alert] " + (data.name || 'New Student') + " - " + (data.destination || 'Study Abroad');
+        var emailBody = "New " + (type === 'meeting' ? 'consultation meeting booking' : 'lead inquiry') + " has been recorded in your Live Google Sheet!\n\n" +
+                        "Name: " + (data.name || 'N/A') + "\n" +
+                        "Phone: " + (data.phone || 'N/A') + "\n" +
+                        "Email: " + (data.email || 'N/A') + "\n" +
+                        "Destination: " + (data.destination || 'N/A') + "\n" +
+                        (type === 'meeting' ? ("Date/Time: " + (data.preferredDate || data.date || '') + " at " + (data.preferredTime || data.time || '') + "\n") : "") +
+                        "Message / Notes: " + (data.message || data.notes || 'N/A') + "\n" +
+                        "Source: " + (data.source || 'Website') + "\n" +
+                        "Recorded At: " + dateFormatted + "\n\n" +
+                        "Official Lead Desks: enquiry@theeduconsultant.com\n" +
+                        "Hotline: +91 9845371459\n" +
+                        "Agency Support: ElavateX (Farhan: +91 7676808068)\n";
+        
+        MailApp.sendEmail("enquiry@theeduconsultant.com", emailSubject, emailBody);
+      } catch (mailErr) {}
+    }
 
     return ContentService.createTextOutput(JSON.stringify({
       status: "success",
