@@ -61,8 +61,17 @@ body.clay-theme {
 }
 
 /* ==========================================================================
-   Pre-Paint Mask (Page Redirect Transition Only - Instant First Paint Hero)
+   Pre-Paint Masks (Zero-FOUC between First-Visit Entry Reveal & Page Redirects)
    ========================================================================== */
+html.edu-entry-active::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483599;
+    background: linear-gradient(155deg, #ffffff 0%, #f7f4ff 55%, #f0eaff 100%);
+    pointer-events: none;
+}
+
 html.edu-tx-arriving::after {
     content: "";
     position: fixed;
@@ -73,7 +82,7 @@ html.edu-tx-arriving::after {
 }
 
 /* ==========================================================================
-   1. First-Visit Website Entry Reveal (Pearl & Gold Split-Curtain Intro)
+   1. First-Visit Website Entry Reveal (Executive Pearl & Gold Split-Curtain)
    ========================================================================== */
 #eduSiteEntryOverlay {
     position: fixed;
@@ -91,21 +100,24 @@ html.edu-tx-arriving::after {
     left: 0;
     right: 0;
     height: 50.5vh;
-    background: linear-gradient(155deg, #ffffff 0%, #f7f4ff 55%, #f0eaff 100%);
-    transition: transform 0.36s cubic-bezier(0.77, 0, 0.175, 1);
+    background:
+        radial-gradient(circle at 20% 25%, rgba(124, 58, 237, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.09), transparent 45%),
+        linear-gradient(155deg, #ffffff 0%, #f7f4ff 55%, #efe9ff 100%);
+    transition: transform 0.44s cubic-bezier(0.76, 0, 0.24, 1);
     will-change: transform;
 }
 
 .edu-entry-top {
     top: 0;
-    border-bottom: 2px solid rgba(140, 104, 37, 0.35);
-    box-shadow: 0 12px 32px rgba(46, 2, 109, 0.08);
+    border-bottom: 2px solid rgba(180, 132, 42, 0.42);
+    box-shadow: 0 10px 28px rgba(46, 2, 109, 0.08);
 }
 
 .edu-entry-bottom {
     bottom: 0;
-    border-top: 2px solid rgba(140, 104, 37, 0.35);
-    box-shadow: 0 -12px 32px rgba(46, 2, 109, 0.08);
+    border-top: 2px solid rgba(180, 132, 42, 0.42);
+    box-shadow: 0 -10px 28px rgba(46, 2, 109, 0.08);
 }
 
 #eduSiteEntryOverlay.is-splitting {
@@ -129,8 +141,8 @@ html.edu-tx-arriving::after {
     text-align: center;
     padding: 0 24px;
     opacity: 0;
-    transform: scale(0.92) translateY(14px);
-    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(0.93) translateY(10px);
+    transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #eduSiteEntryOverlay.is-animating .edu-entry-center {
@@ -140,19 +152,22 @@ html.edu-tx-arriving::after {
 
 #eduSiteEntryOverlay.is-splitting .edu-entry-center {
     opacity: 0;
-    transform: scale(1.06) translateY(-14px);
-    transition: opacity 0.28s ease, transform 0.32s ease;
+    transform: scale(1.04) translateY(-10px);
+    transition: opacity 0.22s ease, transform 0.24s ease;
 }
 
 .edu-entry-logo-wrap {
     position: relative;
     overflow: hidden;
-    padding: 10px 18px;
-    border-radius: 20px;
+    padding: 12px 22px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(124, 58, 237, 0.10);
+    box-shadow: 0 18px 38px -12px rgba(46, 2, 109, 0.14);
 }
 
 .edu-entry-logo {
-    height: 66px;
+    height: 62px;
     width: auto;
     max-width: 72vw;
     object-fit: contain;
@@ -162,15 +177,15 @@ html.edu-tx-arriving::after {
 .edu-entry-shimmer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.78) 50%, transparent 75%);
+    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.86) 50%, transparent 78%);
     transform: translateX(-120%);
-    animation: eduEntryShine 1.15s ease 0.18s forwards;
+    animation: eduEntryShine 0.65s ease 0.08s forwards;
     pointer-events: none;
 }
 
 .edu-entry-gold-line {
-    width: 190px;
-    height: 3px;
+    width: 200px;
+    height: 3.5px;
     border-radius: 999px;
     background: #e9e4f5;
     margin: 14px 0 12px;
@@ -181,10 +196,10 @@ html.edu-tx-arriving::after {
     display: block;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, #8c6825, #f59e0b, #5b21b6);
+    background: linear-gradient(90deg, #b45309, #f59e0b, #6d28d9);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
 }
 
 #eduSiteEntryOverlay.is-animating .edu-entry-gold-line span {

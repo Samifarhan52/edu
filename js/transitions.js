@@ -76,19 +76,19 @@
         document.body.appendChild(overlay);
 
         // Hard fail-safe so site can never stay covered
-        entrySafetyTimer = setTimeout(removeEntryOverlay, 1200);
+        entrySafetyTimer = setTimeout(removeEntryOverlay, 1400);
 
         requestAnimationFrame(() => {
             overlay.classList.add('is-animating');
             document.documentElement.classList.remove('edu-entry-active');
         });
 
-        // Open silk doors quickly after crest presentation
+        // Open silk doors smoothly after executive brand presentation (~460ms)
         setTimeout(() => {
             overlay.classList.add('is-splitting');
             document.body.classList.add('edu-hero-entered');
-            setTimeout(removeEntryOverlay, 340);
-        }, 280);
+            setTimeout(removeEntryOverlay, 440);
+        }, 460);
     }
 
     /* =========================================================================
@@ -143,7 +143,8 @@
     let shouldPlayEntry = false;
     try {
         const forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
-        if (!arrivedDest && forceIntro) {
+        const entryPlayed = sessionStorage.getItem(ENTRY_KEY) === '1';
+        if (!arrivedDest && (forceIntro || !entryPlayed)) {
             shouldPlayEntry = true;
         }
     } catch (e) {}

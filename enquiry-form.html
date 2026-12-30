@@ -11,7 +11,10 @@
     <link rel="canonical" href="https://theeduconsultant.in/enquiry-form.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/logo-theeduconsultant.png" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <script>try{var h=document.documentElement;if(!sessionStorage.getItem('edu_tx_nav')&&(!sessionStorage.getItem('edu_entry_played')||location.search.indexOf('intro=1')!==-1)){h.classList.add('edu-entry-active');}else{sessionStorage.removeItem('edu_tx_nav');}setTimeout(function(){h.classList.remove('edu-entry-active');},1400);}catch(e){}</script>
     <style>
         :root {
             --green: #00866c;
@@ -43,6 +46,170 @@
                 radial-gradient(circle at 12% 8%, rgba(0, 168, 132, 0.10), transparent 38%),
                 radial-gradient(circle at 88% 90%, rgba(8, 127, 105, 0.09), transparent 42%),
                 var(--bg);
+        }
+
+        html.edu-entry-active::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 2147483599;
+            background: linear-gradient(155deg, #ffffff 0%, #f1faf7 55%, #e5f5ef 100%);
+            pointer-events: none;
+        }
+        #eduFormEntryOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2147483610;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+            overflow: hidden;
+        }
+        .edu-fentry-half {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 50.5vh;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(0, 168, 132, 0.09), transparent 44%),
+                radial-gradient(circle at 82% 78%, rgba(8, 127, 105, 0.08), transparent 44%),
+                linear-gradient(155deg, #ffffff 0%, #f1faf7 55%, #e4f5ef 100%);
+            transition: transform 0.44s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+        .edu-fentry-top {
+            top: 0;
+            border-bottom: 2px solid rgba(0, 134, 108, 0.35);
+            box-shadow: 0 10px 28px rgba(20, 65, 54, 0.08);
+        }
+        .edu-fentry-bottom {
+            bottom: 0;
+            border-top: 2px solid rgba(0, 134, 108, 0.35);
+            box-shadow: 0 -10px 28px rgba(20, 65, 54, 0.08);
+        }
+        #eduFormEntryOverlay.is-splitting {
+            pointer-events: none;
+        }
+        #eduFormEntryOverlay.is-splitting .edu-fentry-top {
+            transform: translateY(-102%);
+        }
+        #eduFormEntryOverlay.is-splitting .edu-fentry-bottom {
+            transform: translateY(102%);
+        }
+        .edu-fentry-center {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 24px;
+            opacity: 0;
+            transform: scale(0.93) translateY(10px);
+            transition: opacity 0.24s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #eduFormEntryOverlay.is-animating .edu-fentry-center {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        #eduFormEntryOverlay.is-splitting .edu-fentry-center {
+            opacity: 0;
+            transform: scale(1.04) translateY(-10px);
+            transition: opacity 0.20s ease, transform 0.22s ease;
+        }
+        .edu-fentry-logo-wrap {
+            position: relative;
+            overflow: hidden;
+            padding: 12px 22px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.90);
+            border: 1.5px solid #cde6dd;
+            box-shadow: 0 18px 36px -12px rgba(20, 65, 54, 0.14);
+        }
+        .edu-fentry-logo {
+            height: 60px;
+            width: auto;
+            max-width: 70vw;
+            object-fit: contain;
+            display: block;
+        }
+        .edu-fentry-shimmer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.86) 50%, transparent 78%);
+            transform: translateX(-120%);
+            animation: eduFentryShine 0.65s ease 0.08s forwards;
+            pointer-events: none;
+        }
+        .edu-fentry-line {
+            width: 190px;
+            height: 3.5px;
+            border-radius: 999px;
+            background: #d9eee7;
+            margin: 14px 0 11px;
+            overflow: hidden;
+        }
+        .edu-fentry-line span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #00a884, #087f69, #f59e0b);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+        }
+        #eduFormEntryOverlay.is-animating .edu-fentry-line span {
+            transform: scaleX(1);
+        }
+        .edu-fentry-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--deep);
+            margin-bottom: 12px;
+        }
+        .edu-fentry-hb {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #d4eae2;
+            box-shadow: 0 6px 14px rgba(20, 65, 54, 0.06);
+        }
+        .edu-fentry-hb span {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .edu-fentry-hb img {
+            height: 15px;
+            width: auto;
+            display: block;
+        }
+        @keyframes eduFentryShine {
+            to { transform: translateX(130%); }
+        }
+        @keyframes eduFormCardEnter {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body.is-revealed .form-card {
+            animation: eduFormCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        body.is-revealed .form-section {
+            animation: eduFormCardEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        body.is-revealed .form-section:nth-of-type(2) { animation-delay: 0.05s; }
+        body.is-revealed .form-section:nth-of-type(3) { animation-delay: 0.10s; }
+        body.is-revealed .form-section:nth-of-type(4) { animation-delay: 0.15s; }
+        body.is-revealed .form-section:nth-of-type(5) { animation-delay: 0.20s; }
+        @media (prefers-reduced-motion: reduce) {
+            #eduFormEntryOverlay, .edu-fentry-shimmer { display: none !important; }
+            body.is-revealed .form-card, body.is-revealed .form-section { animation: none !important; }
         }
 
         .top-bar-nav {
@@ -626,7 +793,171 @@
             body {
                 padding: 14px 10px max(36px, env(safe-area-inset-bottom));
             }
-            .top-bar-nav {
+            html.edu-entry-active::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 2147483599;
+            background: linear-gradient(155deg, #ffffff 0%, #f1faf7 55%, #e5f5ef 100%);
+            pointer-events: none;
+        }
+        #eduFormEntryOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2147483610;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: all;
+            overflow: hidden;
+        }
+        .edu-fentry-half {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 50.5vh;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(0, 168, 132, 0.09), transparent 44%),
+                radial-gradient(circle at 82% 78%, rgba(8, 127, 105, 0.08), transparent 44%),
+                linear-gradient(155deg, #ffffff 0%, #f1faf7 55%, #e4f5ef 100%);
+            transition: transform 0.44s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+        .edu-fentry-top {
+            top: 0;
+            border-bottom: 2px solid rgba(0, 134, 108, 0.35);
+            box-shadow: 0 10px 28px rgba(20, 65, 54, 0.08);
+        }
+        .edu-fentry-bottom {
+            bottom: 0;
+            border-top: 2px solid rgba(0, 134, 108, 0.35);
+            box-shadow: 0 -10px 28px rgba(20, 65, 54, 0.08);
+        }
+        #eduFormEntryOverlay.is-splitting {
+            pointer-events: none;
+        }
+        #eduFormEntryOverlay.is-splitting .edu-fentry-top {
+            transform: translateY(-102%);
+        }
+        #eduFormEntryOverlay.is-splitting .edu-fentry-bottom {
+            transform: translateY(102%);
+        }
+        .edu-fentry-center {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 24px;
+            opacity: 0;
+            transform: scale(0.93) translateY(10px);
+            transition: opacity 0.24s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #eduFormEntryOverlay.is-animating .edu-fentry-center {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        #eduFormEntryOverlay.is-splitting .edu-fentry-center {
+            opacity: 0;
+            transform: scale(1.04) translateY(-10px);
+            transition: opacity 0.20s ease, transform 0.22s ease;
+        }
+        .edu-fentry-logo-wrap {
+            position: relative;
+            overflow: hidden;
+            padding: 12px 22px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.90);
+            border: 1.5px solid #cde6dd;
+            box-shadow: 0 18px 36px -12px rgba(20, 65, 54, 0.14);
+        }
+        .edu-fentry-logo {
+            height: 60px;
+            width: auto;
+            max-width: 70vw;
+            object-fit: contain;
+            display: block;
+        }
+        .edu-fentry-shimmer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.86) 50%, transparent 78%);
+            transform: translateX(-120%);
+            animation: eduFentryShine 0.65s ease 0.08s forwards;
+            pointer-events: none;
+        }
+        .edu-fentry-line {
+            width: 190px;
+            height: 3.5px;
+            border-radius: 999px;
+            background: #d9eee7;
+            margin: 14px 0 11px;
+            overflow: hidden;
+        }
+        .edu-fentry-line span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #00a884, #087f69, #f59e0b);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+        }
+        #eduFormEntryOverlay.is-animating .edu-fentry-line span {
+            transform: scaleX(1);
+        }
+        .edu-fentry-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--deep);
+            margin-bottom: 12px;
+        }
+        .edu-fentry-hb {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #d4eae2;
+            box-shadow: 0 6px 14px rgba(20, 65, 54, 0.06);
+        }
+        .edu-fentry-hb span {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .edu-fentry-hb img {
+            height: 15px;
+            width: auto;
+            display: block;
+        }
+        @keyframes eduFentryShine {
+            to { transform: translateX(130%); }
+        }
+        @keyframes eduFormCardEnter {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body.is-revealed .form-card {
+            animation: eduFormCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        body.is-revealed .form-section {
+            animation: eduFormCardEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        body.is-revealed .form-section:nth-of-type(2) { animation-delay: 0.05s; }
+        body.is-revealed .form-section:nth-of-type(3) { animation-delay: 0.10s; }
+        body.is-revealed .form-section:nth-of-type(4) { animation-delay: 0.15s; }
+        body.is-revealed .form-section:nth-of-type(5) { animation-delay: 0.20s; }
+        @media (prefers-reduced-motion: reduce) {
+            #eduFormEntryOverlay, .edu-fentry-shimmer { display: none !important; }
+            body.is-revealed .form-card, body.is-revealed .form-section { animation: none !important; }
+        }
+
+        .top-bar-nav {
                 margin-bottom: 10px;
                 font-size: 12px;
             }
@@ -1280,6 +1611,64 @@
 
             initDateAndTime();
             updateProgress();
+
+            (function initEntryReveal() {
+                const ENTRY_KEY = 'edu_entry_played';
+                const forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
+                const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let shouldReveal = false;
+                try {
+                    shouldReveal = forceIntro || (document.documentElement.classList.contains('edu-entry-active') && !sessionStorage.getItem(ENTRY_KEY));
+                    sessionStorage.setItem(ENTRY_KEY, '1');
+                } catch (e) {}
+
+                const finishReveal = () => {
+                    document.documentElement.classList.remove('edu-entry-active');
+                    document.body.classList.add('is-revealed');
+                    const el = document.getElementById('eduFormEntryOverlay');
+                    if (el) el.remove();
+                };
+
+                if (!shouldReveal || reducedMotion) {
+                    finishReveal();
+                    return;
+                }
+
+                const overlay = document.createElement('div');
+                overlay.id = 'eduFormEntryOverlay';
+                overlay.setAttribute('aria-hidden', 'true');
+                overlay.innerHTML = `
+                    <div class="edu-fentry-half edu-fentry-top"></div>
+                    <div class="edu-fentry-half edu-fentry-bottom"></div>
+                    <div class="edu-fentry-center">
+                        <div class="edu-fentry-logo-wrap">
+                            <img src="images/logo-theeduconsultant.png" alt="The Edu Consultant" class="edu-fentry-logo">
+                            <span class="edu-fentry-shimmer"></span>
+                        </div>
+                        <div class="edu-fentry-line"><span></span></div>
+                        <div class="edu-fentry-tag">Student Admission Leads &amp; Education Data · Since 2012</div>
+                        <div class="edu-fentry-hb">
+                            <span>Powered by</span>
+                            <img src="images/logo-hellobotz.png" alt="HelloBotz">
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(overlay);
+
+                const safety = setTimeout(finishReveal, 1400);
+                requestAnimationFrame(() => {
+                    overlay.classList.add('is-animating');
+                    document.documentElement.classList.remove('edu-entry-active');
+                });
+                setTimeout(() => {
+                    overlay.classList.add('is-splitting');
+                    document.body.classList.add('is-revealed');
+                    setTimeout(() => {
+                        clearTimeout(safety);
+                        finishReveal();
+                    }, 440);
+                }, 460);
+            })();
         })();
     </script>
 </body>
