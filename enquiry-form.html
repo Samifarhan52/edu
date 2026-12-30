@@ -29,14 +29,16 @@
         html, body {
             margin: 0;
             padding: 0;
+            overflow-x: clip;
             font-family: 'Inter', Arial, sans-serif;
             color: var(--ink);
             background: var(--bg);
             -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
         }
         body {
-            min-height: 100vh;
-            padding: 26px 14px 48px;
+            min-height: 100dvh;
+            padding: 24px 14px 48px;
             background:
                 radial-gradient(circle at 12% 8%, rgba(0, 168, 132, 0.10), transparent 38%),
                 radial-gradient(circle at 88% 90%, rgba(8, 127, 105, 0.09), transparent 42%),
@@ -44,6 +46,7 @@
         }
 
         .top-bar-nav {
+            width: 100%;
             max-width: 760px;
             margin: 0 auto 14px;
             display: flex;
@@ -85,6 +88,7 @@
         }
 
         .form-card {
+            width: 100%;
             max-width: 760px;
             margin: 0 auto;
             background: #ffffff;
@@ -100,7 +104,7 @@
             background: linear-gradient(90deg, #00a884, #087f69, #65cdb4);
         }
         .card-inner {
-            padding: 28px 32px 32px;
+            padding: clamp(22px, 4.5vw, 36px);
         }
 
         .form-header {
@@ -110,15 +114,15 @@
         .brand-logo {
             display: block;
             margin: 0 auto 14px;
+            width: min(260px, 76vw);
             max-width: 260px;
             max-height: 100px;
-            width: auto;
             height: auto;
             object-fit: contain;
         }
         .eyebrow {
             display: inline-block;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -131,7 +135,7 @@
         }
         h1 {
             margin: 0 0 8px;
-            font-size: clamp(1.42rem, 2.8vw, 1.85rem);
+            font-size: clamp(1.42rem, 3vw, 1.9rem);
             font-weight: 800;
             letter-spacing: -0.02em;
             color: var(--ink);
@@ -139,9 +143,9 @@
         }
         .intro {
             margin: 0 auto;
-            max-width: 600px;
-            font-size: 14px;
-            line-height: 1.6;
+            max-width: 580px;
+            font-size: 13.5px;
+            line-height: 1.62;
             color: var(--muted);
         }
 
@@ -164,12 +168,15 @@
         .form-section {
             margin-bottom: 24px;
         }
+        .form-section:last-of-type {
+            margin-bottom: 20px;
+        }
         .section-head {
             display: flex;
             align-items: center;
             gap: 10px;
             margin: 0 0 14px;
-            padding-bottom: 8px;
+            padding-bottom: 9px;
             border-bottom: 1px solid var(--line);
         }
         .section-num {
@@ -187,15 +194,17 @@
         }
         .section-title {
             margin: 0;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             color: var(--ink);
+            line-height: 1.3;
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px 16px;
+            gap: 15px 16px;
+            align-items: start;
         }
         .full {
             grid-column: 1 / -1;
@@ -204,39 +213,94 @@
         .field {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
         label.field-label, .field-legend {
-            font-size: 13px;
+            display: block;
+            font-size: 12.5px;
             font-weight: 600;
             color: var(--ink);
-            margin-bottom: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
+            line-height: 1.35;
+            margin: 0 0 6px;
         }
         .req {
             color: var(--red);
+            margin-left: 2px;
         }
 
         input[type="text"],
         input[type="email"],
         input[type="tel"],
-        input[type="date"],
-        select {
+        input[type="date"] {
+            display: block;
             width: 100%;
-            min-height: 44px;
-            padding: 10px 13px;
+            max-width: 100%;
+            min-width: 0;
+            height: 46px;
+            min-height: 46px;
+            padding: 0 13px;
             font-family: inherit;
             font-size: 14px;
+            font-weight: 500;
+            line-height: normal;
             color: var(--ink);
-            background: #fbfdfc;
+            background-color: #fbfdfc;
             border: 1.5px solid var(--line);
             border-radius: 10px;
             outline: none;
-            transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+        input::placeholder {
+            color: #8ea09b;
+            font-weight: 400;
+        }
+        select {
+            display: inline-block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: 46px;
+            min-height: 46px;
+            margin: 0;
+            padding: 0 40px 0 13px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 43px;
+            color: var(--ink);
+            background-color: #fbfdfc;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23687b78'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 13px center;
+            background-size: 18px 18px;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+        select::-ms-expand {
+            display: none;
+        }
+        select::picker-icon {
+            display: none;
+        }
+        select:has(option[value=""]:checked) {
+            color: var(--muted);
+            font-weight: 400;
+        }
+        input[type="date"] {
+            display: flex;
+            align-items: center;
+            -webkit-appearance: none;
+            appearance: none;
         }
         input:focus, select:focus {
-            background: #ffffff;
+            background-color: #ffffff;
             border-color: var(--green);
             box-shadow: 0 0 0 3.5px rgba(0, 134, 108, 0.14);
         }
@@ -250,12 +314,17 @@
         .phone-wrap {
             display: flex;
             align-items: stretch;
+            width: 100%;
+            min-width: 0;
+            height: 46px;
+            min-height: 46px;
         }
         .phone-prefix {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0 12px;
+            height: 100%;
+            padding: 0 13px;
             background: #edf5f2;
             border: 1.5px solid var(--line);
             border-right: none;
@@ -264,20 +333,25 @@
             font-weight: 700;
             color: var(--deep);
             white-space: nowrap;
+            flex-shrink: 0;
         }
         .phone-wrap input {
+            flex: 1 1 auto;
+            min-width: 0;
+            height: 100%;
+            min-height: 0;
             border-radius: 0 10px 10px 0;
         }
 
         .help-text {
             margin-top: 5px;
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--muted);
-            line-height: 1.4;
+            line-height: 1.45;
         }
         .err-text {
             margin-top: 5px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--red);
             display: none;
@@ -289,11 +363,13 @@
         /* Multi-Select Dropdown */
         .multi-select {
             position: relative;
+            width: 100%;
         }
         .multi-trigger {
             width: 100%;
-            min-height: 44px;
-            padding: 10px 14px;
+            height: 46px;
+            min-height: 46px;
+            padding: 0 14px;
             background: #fbfdfc;
             border: 1.5px solid var(--line);
             border-radius: 10px;
@@ -306,7 +382,7 @@
             gap: 10px;
             cursor: pointer;
             text-align: left;
-            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
         }
         .multi-trigger:hover {
             border-color: #a9cbc2;
@@ -321,6 +397,7 @@
             text-overflow: ellipsis;
             white-space: nowrap;
             color: var(--muted);
+            font-weight: 400;
         }
         .multi-label.has-value {
             color: var(--ink);
@@ -348,8 +425,10 @@
             box-shadow: 0 18px 36px rgba(20, 65, 54, 0.16);
             padding: 8px;
             z-index: 40;
-            max-height: 270px;
+            max-height: 260px;
             overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
             display: none;
         }
         .multi-select.is-open .multi-menu {
@@ -357,12 +436,13 @@
         }
         .multi-opt {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
-            padding: 9px 10px;
+            padding: 10px;
             border-radius: 8px;
             cursor: pointer;
             font-size: 13.5px;
+            line-height: 1.35;
             color: var(--ink);
             transition: background 0.12s ease;
         }
@@ -374,8 +454,8 @@
             height: 17px;
             accent-color: var(--green);
             cursor: pointer;
-            margin: 0;
-            flex-shrink: 0;
+            margin: 1px 0 0;
+            flex: 0 0 17px;
         }
 
         /* WhatsApp Opt-In Box */
@@ -392,10 +472,10 @@
         .whatsapp-opt input[type="checkbox"] {
             width: 19px;
             height: 19px;
-            margin-top: 2px;
+            margin: 2px 0 0;
             accent-color: var(--green);
             cursor: pointer;
-            flex-shrink: 0;
+            flex: 0 0 19px;
         }
         .wa-title {
             display: block;
@@ -414,7 +494,7 @@
         .submit-btn {
             width: 100%;
             min-height: 51px;
-            margin-top: 6px;
+            margin-top: 4px;
             border: none;
             border-radius: 12px;
             background: linear-gradient(110deg, #00a884, #087f69);
@@ -451,7 +531,7 @@
         .success-panel {
             display: none;
             text-align: center;
-            padding: 20px 8px 8px;
+            padding: 18px 4px 6px;
         }
         .success-panel.is-visible {
             display: block;
@@ -478,13 +558,13 @@
             border-radius: 14px;
             text-align: left;
             font-size: 13.5px;
-            line-height: 1.65;
+            line-height: 1.6;
         }
         .summary-row {
             display: flex;
             justify-content: space-between;
             gap: 12px;
-            padding: 5px 0;
+            padding: 7px 0;
             border-bottom: 1px dashed #dfebe7;
         }
         .summary-row:last-child {
@@ -539,11 +619,14 @@
         }
 
         .powered-footer {
+            width: 100%;
             max-width: 760px;
             margin: 18px auto 0;
             text-align: center;
             font-size: 12px;
+            line-height: 1.5;
             color: var(--muted);
+            padding: 0 8px;
         }
         .powered-footer a {
             color: var(--deep);
@@ -551,29 +634,83 @@
             text-decoration: none;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             body {
-                padding: 14px 10px 36px;
+                padding: 14px 10px max(36px, env(safe-area-inset-bottom));
+            }
+            .top-bar-nav {
+                margin-bottom: 10px;
+                font-size: 12px;
+            }
+            .back-pill {
+                padding: 7px 13px;
+                font-size: 12.5px;
+            }
+            .secure-pill {
+                display: none;
             }
             .card-inner {
-                padding: 22px 15px 24px;
+                padding: 22px 16px 24px;
             }
             .form-card {
                 border-radius: 17px;
             }
             .grid {
                 grid-template-columns: 1fr;
-                gap: 13px;
+                gap: 14px;
+            }
+            .full {
+                grid-column: auto;
             }
             .brand-logo {
-                max-width: 210px;
+                width: min(215px, 72vw);
+                max-width: 215px;
                 max-height: 78px;
             }
-            .top-bar-nav {
-                font-size: 12px;
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            input[type="date"],
+            select,
+            .multi-trigger {
+                height: 48px;
+                min-height: 48px;
+                font-size: 16px;
             }
-            .secure-pill {
-                display: none;
+            select {
+                padding-right: 40px;
+                line-height: 45px;
+            }
+            .phone-wrap {
+                height: 48px;
+                min-height: 48px;
+            }
+            .phone-prefix {
+                font-size: 14.5px;
+                padding: 0 12px;
+            }
+            .multi-menu {
+                max-height: 230px;
+            }
+            .whatsapp-opt {
+                padding: 13px;
+            }
+            .summary-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .summary-val {
+                text-align: left;
+            }
+            .success-actions {
+                flex-direction: column;
+            }
+            .btn-wa-confirm,
+            .btn-home-confirm,
+            .btn-reset-confirm {
+                width: 100%;
+                min-height: 48px;
             }
         }
     </style>
