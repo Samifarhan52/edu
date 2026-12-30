@@ -77,7 +77,7 @@
             accent: '#4c1d95',
             districts: ['Bengaluru Urban', 'New Delhi', 'Mumbai Suburban', 'Pune', 'Chennai', 'Hyderabad'],
             schools: ['Delhi Public School', 'Kendriya Vidyalaya', 'National Public School', 'Chinmaya Vidyalaya', 'DAV Public School'],
-            desc: 'PAN-India verified CBSE Class 10, 11, and 12 student & parent records segmented by Science, Commerce, and Humanities streams with school names and PIN codes.'
+            desc: 'Nationwide verified CBSE Class 10, 11, and 12 student & parent records segmented by Science, Commerce, and Humanities streams with school names and PIN codes.'
         },
         {
             id: 'all-india-icse-isc',

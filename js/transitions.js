@@ -252,18 +252,80 @@
             }, 140);
         });
 
-        // Subtle viewport reveal for sections
-        const animTargets = document.querySelectorAll('.clay-stagger-item');
-        if ('IntersectionObserver' in window && animTargets.length > 0) {
-            const obs = new IntersectionObserver((entries) => {
+        // Staggered viewport scroll reveal + top scroll progress bar
+        const headerEl = document.querySelector('.clay-header');
+        if (headerEl && !document.getElementById('eduScrollProgressBar')) {
+            const bar = document.createElement('div');
+            bar.id = 'eduScrollProgressBar';
+            bar.setAttribute('aria-hidden', 'true');
+            headerEl.appendChild(bar);
+        }
+
+        let scrollRaf = null;
+        const syncScrollBar = () => {
+            scrollRaf = null;
+            const doc = document.documentElement;
+            const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+            const p = Math.min(1, Math.max(0, window.scrollY / max));
+            if (headerEl) headerEl.style.setProperty('--scroll-p', p.toFixed(4));
+        };
+        window.addEventListener('scroll', () => {
+            if (!scrollRaf) scrollRaf = requestAnimationFrame(syncScrollBar);
+        }, { passive: true });
+        syncScrollBar();
+
+        const revealSelectors = [
+            '.clay-stagger-item',
+            '.edu-journey-step-card',
+            '.edu-network-card',
+            '#faqSection .clay-card',
+            '.edu-bento-tile',
+            '.edu-capability-tile',
+            '.edu-story-row'
+        ].join(', ');
+        const srNodes = Array.from(document.querySelectorAll(revealSelectors));
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!reduced && srNodes.length > 0 && 'IntersectionObserver' in window) {
+            const vh = window.innerHeight || 800;
+            srNodes.forEach((el, idx) => {
+                el.setAttribute('data-edu-sr', '');
+                const rect = el.getBoundingClientRect();
+                if (rect.top < vh * 0.94) {
+                    el.classList.add('is-revealed');
+                } else {
+                    const colDelay = (idx % 4) * 55;
+                    el.style.transitionDelay = `${colDelay}ms`;
+                }
+            });
+            document.documentElement.classList.add('edu-sr-ready');
+
+            const srObs = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
                         entry.target.classList.add('clay-page-stagger');
-                        obs.unobserve(entry.target);
+                        srObs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.05 });
-            animTargets.forEach((el) => obs.observe(el));
+            }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+            srNodes.forEach((el) => {
+                if (!el.classList.contains('is-revealed')) srObs.observe(el);
+            });
+
+            // Scroll & hard safety failsafe so scrolled-past sections always stay visible
+            window.addEventListener('scroll', () => {
+                const winH = window.innerHeight || 800;
+                srNodes.forEach((el) => {
+                    if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < winH * 0.96) {
+                        el.classList.add('is-revealed');
+                        srObs.unobserve(el);
+                    }
+                });
+            }, { passive: true });
+        } else {
+            srNodes.forEach((el) => el.classList.add('is-revealed'));
         }
     });
 

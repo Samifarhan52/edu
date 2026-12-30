@@ -406,6 +406,45 @@ html.edu-tx-arriving::after {
     100% { filter: hue-rotate(0deg) brightness(1); }
 }
 
+/* ==========================================================================
+   Scroll Progress Bar & Staggered Scroll Reveal Animations
+   ========================================================================== */
+#eduScrollProgressBar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1.5px;
+    height: 3px;
+    background: linear-gradient(90deg, #5b21b6 0%, #db2777 55%, #f59e0b 100%);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-p, 0));
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 0 999px 999px 0;
+}
+
+html.edu-sr-ready [data-edu-sr] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+html.edu-sr-ready [data-edu-sr].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.edu-sr-ready [data-edu-sr] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
 .clay-page-stagger {
     animation: clayRevealUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -2450,29 +2489,28 @@ html.edu-tx-arriving::after {
    Compact App-Style Mobile Showcase (Cuts Vertical Scroll & Fixes Cards)
    ========================================================================== */
 .edu-journey-mobile-tabs {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 2px 2px 6px;
-}
-.edu-journey-mobile-tabs::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding: 2px 0 6px;
 }
 .edu-journey-pill-tab {
-    flex: 1 0 auto;
+    width: 100%;
+    min-width: 0;
     border: 1.5px solid rgba(91, 33, 182, 0.14);
     background: #ffffff;
     color: #4b476b;
     border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 11px;
+    padding: 6px 4px;
+    font-size: 10.5px;
     font-weight: 800;
+    text-align: center;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
     box-shadow: 0 4px 10px -6px rgba(46, 2, 109, 0.16);
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
 }
 .edu-journey-pill-tab.is-active {
     background: linear-gradient(135deg, #5b21b6, #7c3aed);
@@ -2702,7 +2740,27 @@ html.edu-tx-arriving::after {
         padding: 14px 12px;
         border-radius: 16px;
     }
-    .edu-story-row {
+@media (max-width: 400px) {
+    .edu-brand-logo-img {
+        height: 36px;
+    }
+    .edu-mobile-verified-btn {
+        font-size: 11px !important;
+        padding: 6px 10px !important;
+    }
+    .edu-journey-pill-tab {
+        font-size: 10px;
+        padding: 5px 3px;
+    }
+}
+
+.edu-journey-step-card.is-step-active {
+    border-color: rgba(109, 40, 217, 0.35);
+    box-shadow: 0 22px 44px -14px rgba(91, 33, 182, 0.22),
+                inset 0 6px 12px rgba(255, 255, 255, 0.96);
+}
+
+.edu-story-row {
         margin-bottom: 18px;
     }
 }
