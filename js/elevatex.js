@@ -112,14 +112,14 @@
             }
 
             /* ==========================================================================
-               ELEVATEX MODAL & SHOWCASE
+               ELEVATEX MODAL & SHOWCASE (Executive Light Theme Harmonized with Site)
                ========================================================================== */
             .elevatex-modal-backdrop {
                 position: fixed !important;
                 inset: 0 !important;
                 width: 100vw !important;
                 height: 100dvh !important;
-                background: rgba(4, 8, 20, 0.82) !important;
+                background: rgba(15, 23, 42, 0.56) !important;
                 z-index: 2147483646 !important;
                 display: flex !important;
                 align-items: center !important;
@@ -138,15 +138,15 @@
             }
 
             .elevatex-modal-card {
-                background: linear-gradient(165deg, #0d1426 0%, #090e1c 100%) !important;
-                border: 1px solid rgba(148, 163, 184, 0.18) !important;
-                border-radius: 20px !important;
+                background: #ffffff !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 22px !important;
                 width: 100% !important;
-                max-width: 620px !important;
+                max-width: 640px !important;
                 max-height: 92dvh !important;
                 overflow-y: auto !important;
-                box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.10) !important;
-                color: #f1f5f9 !important;
+                box-shadow: 0 28px 65px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(91, 33, 182, 0.08) !important;
+                color: #1e293b !important;
                 transform: translateY(10px) scale(0.97) !important;
                 transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
                 position: relative !important;
@@ -156,9 +156,9 @@
                 content: "" !important;
                 position: absolute !important;
                 inset: 0 0 auto !important;
-                height: 3.5px !important;
-                background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981) !important;
-                border-radius: 20px 20px 0 0 !important;
+                height: 4px !important;
+                background: linear-gradient(90deg, #4c1d95, #6d28d9, #f59e0b) !important;
+                border-radius: 22px 22px 0 0 !important;
             }
 
             .elevatex-modal-backdrop.active .elevatex-modal-card {
@@ -166,9 +166,9 @@
             }
 
             .elevatex-card-header {
-                background: rgba(255, 255, 255, 0.025) !important;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-                padding: 16px 20px 14px !important;
+                background: linear-gradient(160deg, #faf8ff 0%, #ffffff 100%) !important;
+                border-bottom: 1px solid #ede9fe !important;
+                padding: 18px 22px 14px !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
@@ -176,25 +176,26 @@
             }
 
             .elevatex-logo-badge {
-                width: 42px !important;
-                height: 42px !important;
-                border-radius: 12px !important;
-                background: #030712 !important;
-                border: 1px solid rgba(56, 189, 248, 0.28) !important;
+                width: 44px !important;
+                height: 44px !important;
+                border-radius: 13px !important;
+                background: #0b1120 !important;
+                border: 1.5px solid #ddd6fe !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 flex-shrink: 0 !important;
                 padding: 6px !important;
+                box-shadow: 0 6px 14px rgba(76, 29, 149, 0.14) !important;
             }
 
             .elevatex-verified-pill {
-                background: rgba(16, 185, 129, 0.14) !important;
-                border: 1px solid rgba(16, 185, 129, 0.32) !important;
-                color: #34d399 !important;
+                background: #ecfdf5 !important;
+                border: 1px solid #a7f3d0 !important;
+                color: #047857 !important;
                 font-size: 10.5px !important;
                 font-weight: 700 !important;
-                padding: 2px 8px !important;
+                padding: 3px 9px !important;
                 border-radius: 999px !important;
                 display: inline-flex !important;
                 align-items: center !important;
@@ -202,19 +203,19 @@
             }
 
             .elevatex-header-tagline {
-                font-size: 11.5px !important;
-                color: #94a3b8 !important;
+                font-size: 12px !important;
+                color: #64748b !important;
                 display: block !important;
                 margin-top: 2px !important;
                 line-height: 1.35 !important;
             }
 
             .elevatex-close-btn {
-                background: rgba(255, 255, 255, 0.07) !important;
-                border: 1px solid rgba(255, 255, 255, 0.14) !important;
-                color: #cbd5e1 !important;
-                width: 32px !important;
-                height: 32px !important;
+                background: #f1f5f9 !important;
+                border: 1px solid #e2e8f0 !important;
+                color: #475569 !important;
+                width: 34px !important;
+                height: 34px !important;
                 border-radius: 50% !important;
                 display: flex !important;
                 align-items: center !important;
@@ -224,12 +225,12 @@
                 flex-shrink: 0 !important;
             }
             .elevatex-close-btn:hover {
-                background: rgba(255, 255, 255, 0.2) !important;
-                color: #ffffff !important;
+                background: #e2e8f0 !important;
+                color: #0f172a !important;
             }
 
             .elevatex-card-body {
-                padding: 16px 20px 18px !important;
+                padding: 16px 22px 18px !important;
             }
 
             .elevatex-service-strip {
@@ -243,19 +244,19 @@
                 display: inline-flex !important;
                 align-items: center !important;
                 gap: 6px !important;
-                padding: 5px 11px !important;
+                padding: 5px 12px !important;
                 border-radius: 999px !important;
-                background: rgba(255, 255, 255, 0.045) !important;
-                border: 1px solid rgba(255, 255, 255, 0.09) !important;
+                background: #f8f7ff !important;
+                border: 1px solid #e9e4f5 !important;
                 font-size: 11.5px !important;
-                font-weight: 600 !important;
-                color: #e2e8f0 !important;
+                font-weight: 700 !important;
+                color: #4c1d95 !important;
             }
 
             .elevatex-quick-actions {
                 display: grid !important;
                 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                gap: 9px !important;
+                gap: 10px !important;
                 margin-bottom: 14px !important;
             }
 
@@ -264,90 +265,99 @@
                 align-items: center !important;
                 gap: 10px !important;
                 padding: 10px 12px !important;
-                border-radius: 12px !important;
+                border-radius: 13px !important;
                 text-decoration: none !important;
-                transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
-                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+                border: 1.5px solid #e2e8f0 !important;
+                background: #ffffff !important;
                 min-width: 0 !important;
+                box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
             }
             .btn-elevatex-contact:hover {
                 transform: translateY(-2px) !important;
+                box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.12) !important;
             }
             .elevatex-act-icon {
-                width: 32px !important;
-                height: 32px !important;
-                border-radius: 9px !important;
+                width: 34px !important;
+                height: 34px !important;
+                border-radius: 10px !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 flex-shrink: 0 !important;
-                font-size: 15px !important;
+                font-size: 16px !important;
             }
             .btn-elevatex-contact.wa-glow {
-                background: rgba(16, 185, 129, 0.09) !important;
-                border-color: rgba(16, 185, 129, 0.26) !important;
-                color: #ecfdf5 !important;
+                border-color: #bbf7d0 !important;
+                background: #f0fdf4 !important;
+                color: #14532d !important;
             }
             .btn-elevatex-contact.wa-glow .elevatex-act-icon {
-                background: rgba(16, 185, 129, 0.18) !important;
-                color: #34d399 !important;
+                background: #16a34a !important;
+                color: #ffffff !important;
             }
             .btn-elevatex-contact.wa-glow:hover {
-                background: rgba(16, 185, 129, 0.18) !important;
-                border-color: #34d399 !important;
+                border-color: #16a34a !important;
             }
 
             .btn-elevatex-contact.call-glow {
-                background: rgba(245, 158, 11, 0.09) !important;
-                border-color: rgba(245, 158, 11, 0.26) !important;
-                color: #fffbeb !important;
+                border-color: #fde68a !important;
+                background: #fffbeb !important;
+                color: #78350f !important;
             }
             .btn-elevatex-contact.call-glow .elevatex-act-icon {
-                background: rgba(245, 158, 11, 0.18) !important;
-                color: #fbbf24 !important;
+                background: #f59e0b !important;
+                color: #ffffff !important;
             }
             .btn-elevatex-contact.call-glow:hover {
-                background: rgba(245, 158, 11, 0.18) !important;
-                border-color: #fbbf24 !important;
+                border-color: #f59e0b !important;
             }
 
             .btn-elevatex-contact.web-glow {
-                background: rgba(59, 130, 246, 0.10) !important;
-                border-color: rgba(59, 130, 246, 0.28) !important;
-                color: #eff6ff !important;
+                border-color: #ddd6fe !important;
+                background: #f5f3ff !important;
+                color: #3b0764 !important;
             }
             .btn-elevatex-contact.web-glow .elevatex-act-icon {
-                background: rgba(59, 130, 246, 0.20) !important;
-                color: #60a5fa !important;
+                background: #6d28d9 !important;
+                color: #ffffff !important;
             }
             .btn-elevatex-contact.web-glow:hover {
-                background: rgba(59, 130, 246, 0.20) !important;
-                border-color: #60a5fa !important;
+                border-color: #6d28d9 !important;
             }
 
-            /* Form Area */
+            /* Light Executive Form Area */
             .elevatex-form-wrapper {
-                background: rgba(255, 255, 255, 0.03) !important;
-                border: 1px solid rgba(148, 163, 184, 0.14) !important;
-                border-radius: 15px !important;
-                padding: 16px !important;
+                background: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 16px !important;
+                padding: 16px 18px !important;
+            }
+
+            .elevatex-field-label {
+                display: block !important;
+                font-size: 11.5px !important;
+                font-weight: 700 !important;
+                color: #334155 !important;
+                margin-bottom: 4px !important;
             }
 
             .elevatex-input {
-                background-color: #0b1324 !important;
-                border: 1px solid rgba(148, 163, 184, 0.22) !important;
-                color: #f8fafc !important;
+                background-color: #ffffff !important;
+                border: 1.5px solid #cbd5e1 !important;
+                color: #0f172a !important;
                 font-size: 13px !important;
+                font-weight: 500 !important;
                 border-radius: 10px !important;
-                padding: 9px 12px !important;
-                height: 42px !important;
+                padding: 8px 12px !important;
+                height: 41px !important;
                 line-height: 1.35 !important;
                 box-shadow: none !important;
                 transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
             }
             textarea.elevatex-input {
                 height: auto !important;
-                min-height: 64px !important;
+                min-height: 60px !important;
                 resize: none !important;
             }
             select.elevatex-input {
@@ -356,8 +366,8 @@
                 appearance: none !important;
                 -webkit-appearance: none !important;
                 padding: 0 36px 0 12px !important;
-                line-height: 40px !important;
-                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2394a3b8'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") !important;
+                line-height: 39px !important;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23475569'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") !important;
                 background-repeat: no-repeat !important;
                 background-position: right 10px center !important;
                 background-size: 16px 16px !important;
@@ -371,43 +381,64 @@
             }
             select.elevatex-input:has(option[value=""]:checked) {
                 color: #64748b !important;
+                font-weight: 400 !important;
             }
             .elevatex-input:focus {
-                border-color: #38bdf8 !important;
-                box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
-                background-color: #0e172d !important;
+                border-color: #6d28d9 !important;
+                box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14) !important;
+                background-color: #ffffff !important;
                 outline: none !important;
             }
+            .elevatex-input.is-invalid-ex {
+                border-color: #dc2626 !important;
+                box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+            }
             .elevatex-input::placeholder {
-                color: #64748b !important;
+                color: #94a3b8 !important;
+                font-weight: 400 !important;
+            }
+
+            .elevatex-error-banner {
+                display: none !important;
+                margin-bottom: 10px !important;
+                padding: 8px 12px !important;
+                border-radius: 9px !important;
+                background: #fef2f2 !important;
+                border: 1px solid #fecaca !important;
+                color: #b91c1c !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+            }
+            .elevatex-error-banner.is-visible {
+                display: block !important;
             }
 
             .btn-elevatex-submit {
-                background: linear-gradient(135deg, #2563eb 0%, #06b6d4 55%, #10b981 100%) !important;
+                background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%) !important;
                 color: #ffffff !important;
                 font-weight: 700 !important;
                 font-size: 13.5px !important;
                 border: none !important;
                 border-radius: 11px !important;
-                padding: 10px 20px !important;
+                padding: 10px 22px !important;
                 min-height: 42px !important;
                 cursor: pointer !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 gap: 8px !important;
-                box-shadow: 0 8px 20px -4px rgba(6, 182, 212, 0.36) !important;
+                box-shadow: 0 8px 20px -4px rgba(91, 33, 182, 0.38) !important;
                 transition: transform 0.18s ease, box-shadow 0.18s ease !important;
             }
             .btn-elevatex-submit:hover {
-                box-shadow: 0 12px 24px -4px rgba(6, 182, 212, 0.5) !important;
+                box-shadow: 0 12px 24px -4px rgba(91, 33, 182, 0.5) !important;
                 transform: translateY(-1px) !important;
             }
 
             .elevatex-card-footer {
-                background: rgba(255, 255, 255, 0.02) !important;
-                border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
-                padding: 11px 20px !important;
+                background: #f8fafc !important;
+                border-top: 1px solid #e2e8f0 !important;
+                padding: 11px 22px !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
@@ -430,11 +461,11 @@
                     gap: 8px !important;
                 }
                 .elevatex-input {
-                    height: 46px !important;
+                    height: 45px !important;
                     font-size: 16px !important;
                 }
                 select.elevatex-input {
-                    line-height: 44px !important;
+                    line-height: 43px !important;
                 }
                 .btn-elevatex-submit {
                     width: 100% !important;
@@ -443,44 +474,42 @@
             }
 
             /* ==========================================================================
-               POST-SUBMIT "VISIT SITE ELEVATEX.COM" POPUP OVERLAY
+               POST-SUBMIT COMPLETION CARD (Executive Light Theme)
                ========================================================================== */
             .elevatex-submission-dialog {
-                background: linear-gradient(145deg, #0f172a 0%, #070d19 100%) !important;
-                border: 1px solid rgba(59, 130, 246, 0.35) !important;
-                border-radius: 18px !important;
-                padding: 28px 24px !important;
+                background: #ffffff !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 16px !important;
+                padding: 24px 20px !important;
                 text-align: center !important;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(37, 99, 235, 0.25) !important;
-                animation: elevatexDialogEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+                animation: elevatexDialogEntrance 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
             }
 
             @keyframes elevatexDialogEntrance {
-                0% { transform: scale(0.9); opacity: 0; }
+                0% { transform: scale(0.96); opacity: 0; }
                 100% { transform: scale(1); opacity: 1; }
             }
 
             .elevatex-dialog-icon {
-                width: 68px !important;
-                height: 68px !important;
+                width: 60px !important;
+                height: 60px !important;
                 border-radius: 50% !important;
-                background: rgba(16, 185, 129, 0.15) !important;
-                border: 2px solid #10b981 !important;
-                color: #10b981 !important;
-                font-size: 32px !important;
+                background: #ecfdf5 !important;
+                border: 2px solid #a7f3d0 !important;
+                color: #16a34a !important;
+                font-size: 28px !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
-                margin-bottom: 16px !important;
-                box-shadow: 0 0 24px rgba(16, 185, 129, 0.4) !important;
+                margin-bottom: 12px !important;
             }
 
             .elevatex-site-promo-card {
-                background: rgba(255, 255, 255, 0.04) !important;
-                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                background: #f5f3ff !important;
+                border: 1px solid #ddd6fe !important;
                 border-radius: 14px !important;
-                padding: 16px !important;
-                margin: 20px 0 !important;
+                padding: 15px !important;
+                margin: 16px 0 !important;
             }
 
             .btn-elevatex-visit-site {
@@ -489,56 +518,44 @@
                 justify-content: center !important;
                 gap: 8px !important;
                 width: 100% !important;
-                background: linear-gradient(135deg, #2563eb, #00f0ff) !important;
-                color: #070d19 !important;
-                font-weight: 800 !important;
-                font-size: 14.5px !important;
-                padding: 12px 20px !important;
-                border-radius: 50px !important;
+                background: linear-gradient(135deg, #4c1d95, #6d28d9) !important;
+                color: #ffffff !important;
+                font-weight: 700 !important;
+                font-size: 14px !important;
+                padding: 11px 18px !important;
+                border-radius: 11px !important;
                 text-decoration: none !important;
-                transition: all 0.25s ease !important;
-                box-shadow: 0 0 20px rgba(0, 240, 255, 0.45) !important;
+                transition: transform 0.2s ease !important;
                 border: none !important;
             }
             .btn-elevatex-visit-site:hover {
-                transform: translateY(-2px) !important;
-                box-shadow: 0 0 28px rgba(0, 240, 255, 0.7) !important;
-                color: #070d19 !important;
+                transform: translateY(-1px) !important;
+                color: #ffffff !important;
             }
 
             .btn-elevatex-wa-reopen {
-                background: rgba(16, 185, 129, 0.15) !important;
-                border: 1px solid rgba(16, 185, 129, 0.35) !important;
-                color: #34d399 !important;
-                border-radius: 50px !important;
-                padding: 8px 18px !important;
+                background: #16a34a !important;
+                border: none !important;
+                color: #ffffff !important;
+                border-radius: 10px !important;
+                padding: 9px 18px !important;
                 font-size: 13px !important;
                 font-weight: 700 !important;
                 text-decoration: none !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 gap: 6px !important;
-                transition: all 0.2s ease !important;
-            }
-            .btn-elevatex-wa-reopen:hover {
-                background: #10b981 !important;
-                color: #070d19 !important;
             }
 
             .btn-elevatex-modal-close {
-                background: rgba(255, 255, 255, 0.08) !important;
-                border: 1px solid rgba(255, 255, 255, 0.14) !important;
-                color: #cbd5e1 !important;
-                border-radius: 50px !important;
-                padding: 8px 20px !important;
+                background: #f1f5f9 !important;
+                border: 1px solid #e2e8f0 !important;
+                color: #334155 !important;
+                border-radius: 10px !important;
+                padding: 9px 18px !important;
                 font-size: 13px !important;
                 font-weight: 600 !important;
                 cursor: pointer !important;
-                transition: all 0.2s ease !important;
-            }
-            .btn-elevatex-modal-close:hover {
-                background: rgba(255, 255, 255, 0.2) !important;
-                color: #ffffff !important;
             }
         `;
         document.head.appendChild(style);
@@ -580,7 +597,10 @@
             wrap.style.display = show ? 'block' : 'none';
             if (input) {
                 input.required = show;
-                if (!show) input.value = '';
+                if (!show) {
+                    input.value = '';
+                    input.classList.remove('is-invalid-ex');
+                }
             }
         },
 
@@ -599,7 +619,7 @@
                             </div>
                             <div style="min-width:0;">
                                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                                    <h4 class="fw-bold mb-0 text-white" id="elevatexTitle" style="font-size:17px;">${ELEVATEX_CONFIG.name}</h4>
+                                    <h4 class="fw-bold mb-0" id="elevatexTitle" style="font-size:17px; color:#0f172a;">${ELEVATEX_CONFIG.name}</h4>
                                     <span class="elevatex-verified-pill"><i class="fa-solid fa-circle-check"></i> Official Partner</span>
                                 </div>
                                 <span class="elevatex-header-tagline">${ELEVATEX_CONFIG.tagline}</span>
@@ -612,15 +632,15 @@
 
                     <!-- Modal Body -->
                     <div class="elevatex-card-body" id="elevatexModalMainBody">
-                        <p class="mb-2 fs-13" style="color:#cbd5e1; line-height:1.5;">
-                            Need a high-speed website, mobile app, or managed digital platform like <strong>The Edu Consultant</strong>? Connect directly with lead developer <strong>Farhan</strong>.
+                        <p class="mb-2 fs-13" style="color:#475569; line-height:1.5;">
+                            Need a high-speed website, mobile app, or managed digital platform like <strong style="color:#1e293b;">The Edu Consultant</strong>? Connect directly with lead developer <strong style="color:#4c1d95;">Farhan</strong>.
                         </p>
 
                         <!-- Compact Capabilities Strip -->
                         <div class="elevatex-service-strip">
-                            <span class="elevatex-service-chip"><i class="fa-solid fa-globe" style="color:#38bdf8;"></i> Custom Websites</span>
-                            <span class="elevatex-service-chip"><i class="fa-solid fa-mobile-screen-button" style="color:#fbbf24;"></i> Mobile &amp; Web Apps</span>
-                            <span class="elevatex-service-chip"><i class="fa-solid fa-shield-halved" style="color:#34d399;"></i> Hosting &amp; 24/7 Care</span>
+                            <span class="elevatex-service-chip"><i class="fa-solid fa-globe"></i> Custom Websites</span>
+                            <span class="elevatex-service-chip"><i class="fa-solid fa-mobile-screen-button"></i> Mobile &amp; Web Apps</span>
+                            <span class="elevatex-service-chip"><i class="fa-solid fa-shield-halved"></i> Hosting &amp; 24/7 Care</span>
                         </div>
 
                         <!-- Balanced 3-Column Quick Contacts -->
@@ -629,7 +649,7 @@
                                target="_blank" rel="noopener noreferrer" class="btn-elevatex-contact wa-glow">
                                 <span class="elevatex-act-icon"><i class="fa-brands fa-whatsapp"></i></span>
                                 <div class="text-start" style="min-width:0;">
-                                    <span class="d-block fs-10" style="color:#6ee7b7; font-weight:700;">WhatsApp</span>
+                                    <span class="d-block fs-10" style="color:#15803d; font-weight:700;">WhatsApp</span>
                                     <span class="d-block fw-bold fs-12 text-truncate">Chat with Farhan</span>
                                 </div>
                             </a>
@@ -637,7 +657,7 @@
                             <a href="tel:+91${ELEVATEX_CONFIG.phone}" class="btn-elevatex-contact call-glow">
                                 <span class="elevatex-act-icon"><i class="fa-solid fa-phone"></i></span>
                                 <div class="text-start" style="min-width:0;">
-                                    <span class="d-block fs-10" style="color:#fcd34d; font-weight:700;">Direct Call</span>
+                                    <span class="d-block fs-10" style="color:#b45309; font-weight:700;">Direct Call</span>
                                     <span class="d-block fw-bold fs-12 text-truncate">${ELEVATEX_CONFIG.phoneFormatted}</span>
                                 </div>
                             </a>
@@ -645,38 +665,44 @@
                             <a href="${ELEVATEX_CONFIG.website}" target="_blank" rel="noopener noreferrer" class="btn-elevatex-contact web-glow">
                                 <span class="elevatex-act-icon"><i class="fa-solid fa-globe"></i></span>
                                 <div class="text-start" style="min-width:0;">
-                                    <span class="d-block fs-10" style="color:#93c5fd; font-weight:700;">Portfolio</span>
+                                    <span class="d-block fs-10" style="color:#5b21b6; font-weight:700;">Portfolio</span>
                                     <span class="d-block fw-bold fs-12 text-truncate">${ELEVATEX_CONFIG.websiteDisplay}</span>
                                 </div>
                             </a>
                         </div>
 
-                        <!-- Clean Compact Quote Form -->
+                        <!-- Clean Executive Quote Form -->
                         <div class="elevatex-form-wrapper" id="elevatexFormContainer">
-                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                                <h6 class="fw-bold text-white mb-0 fs-13 d-flex align-items-center gap-2">
-                                    <i class="fa-solid fa-paper-plane" style="color:#38bdf8;"></i>
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2 pb-2" style="border-bottom:1px solid #e2e8f0;">
+                                <h6 class="fw-bold mb-0 fs-13 d-flex align-items-center gap-2" style="color:#0f172a;">
+                                    <i class="fa-solid fa-paper-plane" style="color:#6d28d9;"></i>
                                     <span>Request a Project Quote</span>
                                 </h6>
-                                <span class="fs-11" style="color:#64748b;">Instant WhatsApp quote</span>
+                                <span class="fs-11 fw-semibold" style="color:#64748b;">Instant WhatsApp quote</span>
                             </div>
 
-                            <form id="elevatexInquiryForm" onsubmit="window.EduElavateX.handleInquirySubmit(event); return false;">
+                            <div id="exErrorBanner" class="elevatex-error-banner" role="alert"></div>
+
+                            <form id="elevatexInquiryForm" novalidate onsubmit="window.EduElavateX.handleInquirySubmit(event); return false;">
                                 <div class="row g-2 mb-2">
                                     <div class="col-md-6">
-                                        <input type="text" id="exClientName" class="form-control elevatex-input" placeholder="Your Name or Business *" required/>
+                                        <label class="elevatex-field-label" for="exClientName">Your Name / Business <span style="color:#dc2626;">*</span></label>
+                                        <input type="text" id="exClientName" class="form-control elevatex-input" placeholder="e.g. Horizon Academy"/>
                                     </div>
                                     <div class="col-md-6">
-                                        <input type="tel" id="exClientPhone" class="form-control elevatex-input" placeholder="WhatsApp / Phone Number *" required/>
+                                        <label class="elevatex-field-label" for="exClientPhone">WhatsApp / Phone Number <span style="color:#dc2626;">*</span></label>
+                                        <input type="tel" id="exClientPhone" class="form-control elevatex-input" placeholder="e.g. +91 98765 43210"/>
                                     </div>
                                 </div>
                                 <div class="row g-2 mb-2">
                                     <div class="col-md-6">
-                                        <input type="email" id="exClientEmail" class="form-control elevatex-input" placeholder="Email Address (Optional)"/>
+                                        <label class="elevatex-field-label" for="exClientEmail">Email Address</label>
+                                        <input type="email" id="exClientEmail" class="form-control elevatex-input" placeholder="Optional"/>
                                     </div>
                                     <div class="col-md-6">
-                                        <select id="exProjectType" class="form-select elevatex-input" onchange="window.EduElavateX.toggleOtherField(this);" required>
-                                            <option value="" selected>Select Requirement *</option>
+                                        <label class="elevatex-field-label" for="exProjectType">Project Requirement <span style="color:#dc2626;">*</span></label>
+                                        <select id="exProjectType" class="form-select elevatex-input" onchange="window.EduElavateX.toggleOtherField(this); this.classList.remove('is-invalid-ex');">
+                                            <option value="" selected>Choose a service</option>
                                             <option value="New Website Development">New Website Development</option>
                                             <option value="Mobile App (iOS / Android)">Mobile App (iOS / Android)</option>
                                             <option value="Web Application & Portal">Web Application & Portal</option>
@@ -687,14 +713,16 @@
                                     </div>
                                 </div>
                                 <div class="mb-2" id="exProjectOtherWrap" style="display:none;">
-                                    <input type="text" id="exProjectOther" class="form-control elevatex-input" placeholder="Specify your custom requirement *" maxlength="160"/>
+                                    <label class="elevatex-field-label" for="exProjectOther">Specify Custom Requirement <span style="color:#dc2626;">*</span></label>
+                                    <input type="text" id="exProjectOther" class="form-control elevatex-input" placeholder="e.g. AI CRM Integration, Custom Admission ERP..." maxlength="160"/>
                                 </div>
                                 <div class="mb-2">
-                                    <textarea id="exProjectNotes" class="form-control elevatex-input" rows="2" placeholder="Briefly describe your project or timeline..."></textarea>
+                                    <label class="elevatex-field-label" for="exProjectNotes">Project Details</label>
+                                    <textarea id="exProjectNotes" class="form-control elevatex-input" rows="2" placeholder="Briefly share your goals or expected timeline..."></textarea>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-1">
-                                    <div class="fs-11" style="color:#94a3b8;">
-                                        <i class="fa-solid fa-lock me-1" style="color:#34d399;"></i> Confidential · Direct reply from Farhan
+                                    <div class="fs-11" style="color:#64748b;">
+                                        <i class="fa-solid fa-lock me-1" style="color:#16a34a;"></i> Confidential · Direct reply from Farhan
                                     </div>
                                     <button type="submit" id="btnSubmitElavateX" class="btn-elevatex-submit">
                                         <span>Submit to Developer</span>
@@ -708,7 +736,7 @@
                     <!-- Footer Note -->
                     <div class="elevatex-card-footer">
                         <span class="fs-11" style="color:#64748b;">© 2026 ElavateX Digital Systems</span>
-                        <a href="${ELEVATEX_CONFIG.website}" target="_blank" rel="noopener noreferrer" class="fs-12 fw-semibold text-decoration-none" style="color:#38bdf8;">
+                        <a href="${ELEVATEX_CONFIG.website}" target="_blank" rel="noopener noreferrer" class="fs-12 fw-bold text-decoration-none" style="color:#4c1d95;">
                             Visit ${ELEVATEX_CONFIG.websiteDisplay} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
                         </a>
                     </div>
@@ -726,26 +754,44 @@
             const emailEl = document.getElementById('exClientEmail');
             const typeEl = document.getElementById('exProjectType');
             const notesEl = document.getElementById('exProjectNotes');
+            const otherEl = document.getElementById('exProjectOther');
+            const errBanner = document.getElementById('exErrorBanner');
             const btn = document.getElementById('btnSubmitElavateX');
+
+            [nameEl, phoneEl, typeEl, otherEl].forEach(el => {
+                if (el) el.classList.remove('is-invalid-ex');
+            });
+            if (errBanner) {
+                errBanner.textContent = '';
+                errBanner.classList.remove('is-visible');
+            }
+
+            const showErr = (msg, targetEl) => {
+                if (errBanner) {
+                    errBanner.textContent = msg;
+                    errBanner.classList.add('is-visible');
+                }
+                if (targetEl) {
+                    targetEl.classList.add('is-invalid-ex');
+                    targetEl.focus();
+                }
+            };
 
             const name = nameEl ? nameEl.value.trim() : '';
             const phone = phoneEl ? phoneEl.value.trim() : '';
             const email = emailEl ? emailEl.value.trim() : '';
-            const rawType = typeEl ? typeEl.value : 'General Development';
-            const otherEl = document.getElementById('exProjectOther');
+            const rawType = typeEl ? typeEl.value.trim() : '';
             const otherVal = otherEl ? otherEl.value.trim() : '';
-            if (rawType === 'Custom Software / Other' && !otherVal) {
-                alert('Please specify your custom project requirement.');
-                if (otherEl) otherEl.focus();
-                return;
-            }
-            const type = (rawType === 'Custom Software / Other' && otherVal) ? `Custom Software / Other (${otherVal})` : rawType;
             const notes = notesEl ? notesEl.value.trim() : '';
 
-            if (!name || !phone) {
-                alert('Please provide your name and contact phone number.');
-                return;
+            if (!name) return showErr('Please enter your name or business name.', nameEl);
+            if (!phone) return showErr('Please enter your WhatsApp or phone number.', phoneEl);
+            if (!rawType) return showErr('Please choose a project requirement.', typeEl);
+            if (rawType === 'Custom Software / Other' && !otherVal) {
+                return showErr('Please specify your custom software requirement.', otherEl);
             }
+
+            const type = (rawType === 'Custom Software / Other' && otherVal) ? `Custom Software / Other (${otherVal})` : rawType;
 
             if (btn) {
                 btn.disabled = true;
@@ -762,47 +808,45 @@
                 whatsappOptIn: true
             };
 
-            // 1. Save lead in local pipeline if available
             try {
                 if (window.EduLeads && typeof window.EduLeads.saveLead === 'function') {
                     window.EduLeads.saveLead(leadRecord);
                 }
             } catch (err) {}
 
-            // 2. Dispatch to Hostinger PHP backend if available
             try {
                 if (typeof fetch === 'function') {
                     fetch('api/lead-handler.php', {
                         method: 'POST',
+                        keepalive: true,
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(Object.assign({ type: 'elevatex_lead' }, leadRecord))
                     }).catch(function () {});
                 }
             } catch (err) {}
 
-            // 3. Construct WhatsApp Message to Farhan (7676808068)
             const waMsg = [
-                `🚀 *NEW PROJECT INQUIRY | ELEVATEX*`,
-                `━━━━━━━━━━━━━━━━━━━━━━━━━`,
+                'Hello *ElavateX* Team,',
+                '',
+                '🚀 *NEW PROJECT INQUIRY*',
+                '━━━━━━━━━━━━━━━━━━━━━━━━',
                 `👤 *Client / Name:* ${name}`,
                 `📱 *WhatsApp / Phone:* ${phone}`,
                 `✉️ *Email:* ${email || 'Not provided'}`,
                 `🎯 *Requirement:* ${type}`,
-                `📝 *Project Scope:* ${notes || 'Looking for website / application / platform management quote.'}`,
-                `━━━━━━━━━━━━━━━━━━━━━━━━━`,
-                `🌐 *Source:* The Edu Consultant (Official Site)`
+                `📝 *Project Scope:* ${notes || 'Requesting custom website / application quote.'}`,
+                '━━━━━━━━━━━━━━━━━━━━━━━━',
+                '_Sent via TheEduConsultant.in · Engineered by ElavateX_'
             ].join('\n');
 
             const waUrl = `https://wa.me/${ELEVATEX_CONFIG.whatsappInternational}?text=${encodeURIComponent(waMsg)}`;
 
-            // 4. Open WhatsApp directly to Farhan
             try {
                 window.open(waUrl, '_blank');
             } catch (openErr) {
                 window.location.href = waUrl;
             }
 
-            // 5. Display Dedicated "Visit Site ElavateX.com" Completion Pop-up Dialog
             const container = document.getElementById('elevatexFormContainer');
             if (container) {
                 container.innerHTML = `
@@ -810,19 +854,18 @@
                         <div class="elevatex-dialog-icon">
                             <i class="fa-brands fa-whatsapp"></i>
                         </div>
-                        <h4 class="fw-bold text-white mb-2">Inquiry Forwarded to Farhan!</h4>
-                        <p class="text-slate-300 fs-13 mb-3">
-                            Your project requirements have been prepared and sent directly to Farhan's WhatsApp (<strong>${ELEVATEX_CONFIG.phoneFormatted}</strong>).
+                        <h5 class="fw-bold mb-2" style="color:#0f172a;">Inquiry Forwarded to Farhan!</h5>
+                        <p class="fs-13 mb-3" style="color:#475569;">
+                            Your project requirements have been prepared for Farhan on WhatsApp (<strong>${ELEVATEX_CONFIG.phoneFormatted}</strong>).
                         </p>
 
-                        <!-- High-Visibility ElavateX.com Visit Site Card -->
                         <div class="elevatex-site-promo-card">
                             <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
-                                <span class="badge bg-primary text-white px-2 py-1 fs-11">Official Agency</span>
-                                <strong class="text-white fs-15">ElavateX Digital Systems</strong>
+                                <span class="badge rounded-pill px-2 py-1 fs-11" style="background:#4c1d95;color:#fff;">Official Agency</span>
+                                <strong class="fs-14" style="color:#0f172a;">ElavateX Digital Systems</strong>
                             </div>
-                            <p class="text-slate-400 fs-12 mb-3">
-                                Explore our live portfolios, custom apps, platform management and full software architecture services.
+                            <p class="fs-12 mb-3" style="color:#475569;">
+                                Explore live portfolios, custom web apps, and end-to-end platform architecture services.
                             </p>
                             <a href="${ELEVATEX_CONFIG.website}" target="_blank" rel="noopener noreferrer" class="btn-elevatex-visit-site">
                                 <i class="fa-solid fa-globe"></i>
@@ -831,9 +874,9 @@
                             </a>
                         </div>
 
-                        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap mt-3">
-                            <a href="${waUrl}" target="_blank" class="btn-elevatex-wa-reopen">
-                                <i class="fa-brands fa-whatsapp"></i> Re-open WhatsApp
+                        <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap mt-2">
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-elevatex-wa-reopen">
+                                <i class="fa-brands fa-whatsapp"></i> Open WhatsApp Chat
                             </a>
                             <button type="button" class="btn-elevatex-modal-close" onclick="window.EduElavateX.closeModal();">
                                 Close Window
